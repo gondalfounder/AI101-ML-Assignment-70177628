@@ -1,0 +1,135 @@
+{
+    "dataset_stats": {
+        "total_instances": 17880,
+        "real_count": 17014,
+        "fraud_count": 866,
+        "fraud_pct": 4.8434004474272925,
+        "real_pct": 95.1565995525727,
+        "train_samples": 12516,
+        "val_samples": 2682,
+        "test_samples": 2682,
+        "naive_baseline_acc": 0.9515659955257271
+    },
+    "test_eval_results": [
+        {
+            "Model": "Logistic Regression",
+            "Optimal Threshold": 0.7592,
+            "Accuracy": 0.9828,
+            "Precision (Fraud)": 0.8443,
+            "Recall (Fraud)": 0.7923,
+            "F1 (Fraud)": 0.8175,
+            "PR-AUC": 0.9139,
+            "ROC-AUC": 0.9925,
+            "TP": 103,
+            "FP": 19,
+            "FN": 27,
+            "TN": 2533
+        },
+        {
+            "Model": "Linear SVM (SGD)",
+            "Optimal Threshold": 0.8248,
+            "Accuracy": 0.984,
+            "Precision (Fraud)": 0.8783,
+            "Recall (Fraud)": 0.7769,
+            "F1 (Fraud)": 0.8245,
+            "PR-AUC": 0.9119,
+            "ROC-AUC": 0.9918,
+            "TP": 101,
+            "FP": 14,
+            "FN": 29,
+            "TN": 2538
+        },
+        {
+            "Model": "LightGBM",
+            "Optimal Threshold": 0.8336,
+            "Accuracy": 0.9851,
+            "Precision (Fraud)": 0.9787,
+            "Recall (Fraud)": 0.7077,
+            "F1 (Fraud)": 0.8214,
+            "PR-AUC": 0.9115,
+            "ROC-AUC": 0.9917,
+            "TP": 92,
+            "FP": 2,
+            "FN": 38,
+            "TN": 2550
+        },
+        {
+            "Model": "Random Forest",
+            "Optimal Threshold": 0.6539,
+            "Accuracy": 0.9739,
+            "Precision (Fraud)": 0.7885,
+            "Recall (Fraud)": 0.6308,
+            "F1 (Fraud)": 0.7009,
+            "PR-AUC": 0.8006,
+            "ROC-AUC": 0.9803,
+            "TP": 82,
+            "FP": 22,
+            "FN": 48,
+            "TN": 2530
+        }
+    ],
+    "ablation_results": [
+        {
+            "Modality Feature Set": "Structured-Only",
+            "Optimal Threshold": 0.8565,
+            "Accuracy": 0.9746,
+            "Precision (Fraud)": 0.7818,
+            "Recall (Fraud)": 0.6615,
+            "F1-Score (Fraud)": 0.7167,
+            "PR-AUC": 0.822,
+            "ROC-AUC": 0.9748,
+            "TP": 86,
+            "FP": 24,
+            "FN": 44,
+            "TN": 2528
+        },
+        {
+            "Modality Feature Set": "Text-Only",
+            "Optimal Threshold": 0.6177,
+            "Accuracy": 0.9799,
+            "Precision (Fraud)": 0.7879,
+            "Recall (Fraud)": 0.8,
+            "F1-Score (Fraud)": 0.7939,
+            "PR-AUC": 0.8762,
+            "ROC-AUC": 0.9789,
+            "TP": 104,
+            "FP": 28,
+            "FN": 26,
+            "TN": 2524
+        },
+        {
+            "Modality Feature Set": "Combined (Both)",
+            "Optimal Threshold": 0.8336,
+            "Accuracy": 0.9851,
+            "Precision (Fraud)": 0.9787,
+            "Recall (Fraud)": 0.7077,
+            "F1-Score (Fraud)": 0.8214,
+            "PR-AUC": 0.9115,
+            "ROC-AUC": 0.9917,
+            "TP": 92,
+            "FP": 2,
+            "FN": 38,
+            "TN": 2550
+        }
+    ],
+    "top_indicative_words": {
+        "aptitude staffing": 3.3388122848716786,
+        "accion": 3.2950485036070036,
+        "link": 3.290224361774661,
+        "earn": 2.9267027309938527,
+        "data entry": 2.7593522674517095,
+        "money": 2.7168354450748673,
+        "000": 2.692330001861562,
+        "aptitude": 2.6380210075072563,
+        "leveraging career": 2.6014631656045943,
+        "administrative": 2.361985459422244
+    },
+    "top_indicative_structured": {
+        "industry_Oil & Energy": 2.4460918928715456,
+        "missing_company_profile": 1.334887069766685,
+        "profile_len": 1.1403017074496609,
+        "required_education_High School or equivalent": 0.6697774389401911,
+        "industry_Hospital & Health Care": 0.6128706279910014,
+        "industry_Telecommunications": 0.5057321345624708
+    }
+}
