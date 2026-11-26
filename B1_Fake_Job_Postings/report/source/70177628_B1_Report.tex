@@ -1,0 +1,195 @@
+\\documentclass[conference]{IEEEtran}
+\\usepackage{cite}
+\\usepackage{amsmath,amssymb,amsfonts}
+\\usepackage{algorithmic}
+\\usepackage{graphicx}
+\\usepackage{textcomp}
+\\usepackage{xcolor}
+\\usepackage{booktabs}
+\\usepackage{microtype}
+\\usepackage{hyperref}
+
+\\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\\begin{document}
+
+\\title{Task [B1]: Detecting Fraudulent Job Postings}
+
+\\author{\\IEEEauthorblockN{[Student Name]}
+\\IEEEauthorblockA{\\textit{Department of Intelligent Systems} \\\\
+\\textit{The University of Lahore}\\\\
+Roll No: 70177628 | Section: B\\\\
+Repository: \\url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\\\
+Instructor: Dr. Muhammad Awais, AI Architect}
+}
+
+\\maketitle
+
+\\begin{abstract}
+Online employment scams exploit digital recruitment channels, inflicting severe financial and personal harm on applicants. Detecting fraudulent job advertisements requires fusing unstructured text descriptions with sparse categorical metadata and missingness indicators under acute class skew. In this paper, we construct an end-to-end multimodal classification pipeline using Scikit-Learn's \\texttt{ColumnTransformer} on the EMSCAD corpus (17,880 postings, 4.84\\% fraud). We benchmark four learning architectures using balanced class weights and validation-calibrated decision thresholds. Evaluated on a 15\\% held-out test split ($N=2,682$), LightGBM achieved the highest precision (97.87\\%) with a fraud F1-score of 0.8214 and a PR-AUC of 0.9115, producing only 2 false positives. In a mandatory ablation study, multimodal fusion outperformed text-only (0.8762 PR-AUC) and structured-only (0.8220 PR-AUC) models, confirming that metadata acts as an essential sanity filter against textual ambiguity.
+\\end{abstract}
+
+\\section{Introduction}
+Digital recruitment fraud has surged with the growth of online employment boards, targeting vulnerable job seekers through fraudulent wire-transfer schemes, identity theft, and fake application fees. Automated detection is challenging because scam postings mimic authentic corporate vacancies while exhibiting sparse metadata and severe class imbalance. In this study, we propose a multimodal classification framework integrating Scikit-Learn's \\texttt{ColumnTransformer} to fuse TF-IDF text features with structured missingness indicators and categorical variables. Our empirical findings demonstrate that: (1) raw accuracy is an invalid metric under 95.16\\% class skew, (2) validation-calibrated decision thresholds are vital for capturing minority frauds, and (3) multimodal fusion slashes false alarms from 28 down to 2, yielding a superior PR-AUC of 0.9115 and 97.87\\% precision.
+
+\\section{Problem Statement}
+Formally, let each recruitment advertisement be represented as $\\mathbf{x} = (\\mathbf{x}_{\\text{struct}}, \\mathbf{x}_{\\text{text}})$, where $\\mathbf{x}_{\\text{struct}} \\in \\mathbb{R}^d$ encodes binary flags, missingness indicators, character lengths, and one-hot categorical metadata, while $\\mathbf{x}_{\\text{text}}$ represents concatenated free-text fields. We formulate the problem as supervised binary classification: learn a parameterized mapping $f: \\mathbf{x} \\to y$ predicting whether a posting is \\textbf{Fraudulent} ($y = 1$) or \\textbf{Legitimate} ($y = 0$). The EMSCAD corpus displays severe imbalance ($17,014$ real vs. $866$ fraud, an acute $1:19.6$ ratio). A trivial majority baseline predicting all postings as real achieves 95.16\\% accuracy while failing to detect any fraud ($0.0\\%$ recall). Consequently, models must be evaluated and threshold-calibrated using \\textbf{Precision-Recall Area Under the Curve (PR-AUC)} and \\textbf{F1-Score on the Fraud Class}.
+
+\\section{Dataset Used}
+We utilized the Employment Scam Aegean Dataset (EMSCAD), an authorized benchmark comprising 17,880 real-life job advertisements collected between 2012 and 2014 by the University of the Aegean [1]. The dataset contains 17 predictive variables: 5 free-text columns (\\textit{title, company\\_profile, description, requirements, benefits}), 3 binary attributes (\\textit{telecommuting, has\\_company\\_logo, has\\_questions}), and 9 categorical/metadata fields (\\textit{employment\\_type, required\\_experience, required\\_education, industry, function}). Preprocessing sanitized free-text fields and created explicit binary missingness indicators strictly on the training partition.
+
+\\section{Dataset Statistics}
+The empirical properties of the EMSCAD corpus are summarized in Table~\\ref{tab:dataset_stats}. Missingness analysis revealed extensive sparsity: \\textit{salary\\_range} is missing in 84.0\\%, \\textit{department} in 64.6\\%, and \\textit{company\\_profile} in 18.5\\% of records. Crucially, missingness provides a powerful fraud indicator: postings lacking a company profile exhibit a 17.74\\% fraud rate (compared to 1.91\\% when present), and postings lacking a corporate logo exhibit a 15.93\\% fraud rate (compared to 1.99\\% with a logo). Figure~\\ref{fig:eda} illustrates feature missingness and class imbalance.
+
+\\begin{table}[htbp]
+\\caption{EMSCAD Job Postings Dataset Statistics.}
+\\label{tab:dataset_stats}
+\\centering
+\\small
+\\begin{tabular}{ll}
+\\toprule
+\\textbf{Property} & \\textbf{Value} \\\\
+\\midrule
+Total Instances ($N$) & 17,880 postings \\\\
+Target Classes & Binary: Real (0) / Fraudulent (1) \\\\
+Class Proportions & Real: 17,014 (95.16\\%), Fraud: 866 (4.84\\%) \\\\
+Modality Features & Text (12,000 TF-IDF) + Struct (30 cols) \\\\
+Severe Imbalance Ratio & 1 Fraud : 19.6 Legitimate Postings \\\\
+Split Ratios (Train/Val/Test) & 70\\% (12,516) / 15\\% (2,682) / 15\\% (2,682) \\\\
+Stratified Fraud (Train/Val/Test) & 606 (4.84\\%) / 130 (4.85\\%) / 130 (4.85\\%) \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/eda_missing_and_imbalance.png}
+\\caption{Feature missingness percentage (left) and severe target class imbalance on logarithmic scale (right).}
+\\label{fig:eda}
+\\end{figure}
+
+\\section{Methodology}
+\\subsection{Learning Setting and Model Selection}
+We framed the task as supervised binary classification under acute imbalance. Four algorithmic paradigms were trained on the combined multimodal representation:
+1) \\textit{Logistic Regression}: Linear probabilistic baseline with balanced class weights.
+2) \\textit{Linear SVM (SGD)}: Convex optimizer minimizing log-loss with L2 regularization.
+3) \\textit{LightGBM}: Scalable gradient boosted decision tree classifier handling sparse multimodal feature matrices.
+4) \\textit{Random Forest}: Bagged decision tree ensemble with balanced class subsampling.
+
+\\subsection{Data Split Approach and Leakage Prevention}
+The 17,880 instances were divided via a stratified 70/15/15 train/validation/test split with fixed seed (\\texttt{SEED = 42}). All feature transformations were encapsulated strictly within an \\texttt{sklearn.compose.ColumnTransformer} fitted exclusively on the 70\\% training partition ($N=12,516$). Standard scaling was applied to numeric lengths, one-hot encoding with unknown handling to categorical fields, and sublinear TF-IDF vectorization (12,000 features, uni- and bi-grams) to concatenated text.
+
+\\subsection{Parameter Settings and Validation Tuning}
+Models incorporated balanced class weighting. To address severe class skew, optimal decision thresholds $\\theta^*$ were calibrated on the 15\\% validation split ($N=2,682$) to maximize fraud F1-score (Table~\\ref{tab:hyperparams}).
+
+\\begin{table}[htbp]
+\\caption{Model Hyperparameters and Validation Thresholds.}
+\\label{tab:hyperparams}
+\\centering
+\\small
+\\begin{tabular}{lll}
+\\toprule
+\\textbf{Model} & \\textbf{Configuration \& Weights} & \\textbf{$\\theta^*$ (Val)} \\\\
+\\midrule
+\\textbf{LightGBM} & Trees=150, Depth=6, class\\_weight='balanced' & \\textbf{0.8336} \\\\
+Linear SVM & Loss='log\\_loss', $\\alpha=10^{-4}$, balanced & 0.8248 \\\\
+Logistic Reg. & $C=1.0$, L2, class\\_weight='balanced' & 0.7592 \\\\
+Random Forest & Trees=100, Depth=12, balanced & 0.6539 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/eda_fraud_by_category_and_logo.png}
+\\caption{Empirical fraud rates by company logo presence (left) and employment type (right).}
+\\label{fig:logo_fraud}
+\\end{figure}
+
+\\section{Results and Analysis}
+
+\\subsection{Benchmark Results on Held-Out Test Set}
+All candidate models were evaluated on the 15\\% held-out test split ($N=2,682$, 130 fraud) using validation-calibrated thresholds. As detailed in Table~\\ref{tab:test_results}, LightGBM achieved the highest precision (97.87\\%) with an F1-score of 0.8214 and PR-AUC of 0.9115, producing only \\textbf{2 False Positives} across 2,552 legitimate postings. Linear SVM delivered the top F1-score (0.8245) with 77.69\\% recall and 0.9119 PR-AUC. Figure~\\ref{fig:pr_curves} displays the test-set Precision-Recall curves.
+
+\\begin{table}[htbp]
+\\caption{Held-Out Test Set Performance ($N=2,682$). Best in Bold.}
+\\label{tab:test_results}
+\\centering
+\\scriptsize
+\\begin{tabular}{lcccccc}
+\\toprule
+\\textbf{Model} & \\textbf{$\\theta^*$} & \\textbf{Prec.(F)} & \\textbf{Rec.(F)} & \\textbf{F1(F)} & \\textbf{PR-AUC} & \\textbf{ROC-AUC} \\\\
+\\midrule
+\\textbf{LightGBM} & 0.8336 & \\textbf{0.9787} & 0.7077 & 0.8214 & 0.9115 & 0.9917 \\\\
+Linear SVM & 0.8248 & 0.8783 & 0.7769 & \\textbf{0.8245} & 0.9119 & 0.9918 \\\\
+Logistic Reg. & 0.7592 & 0.8443 & \\textbf{0.7923} & 0.8175 & \\textbf{0.9139} & \\textbf{0.9925} \\\\
+Random Forest & 0.6539 & 0.7885 & 0.6308 & 0.7009 & 0.8006 & 0.9803 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=0.88\\columnwidth]{figures/pr_curves_comparison.png}
+\\caption{Precision-Recall curves on held-out test split ($N=2,682$).}
+\\label{fig:pr_curves}
+\\end{figure}
+
+\\subsection{Mandatory Ablation Study}
+To rigorously quantify multimodal synergy, LightGBM was evaluated on (i) Structured-Only, (ii) Text-Only, and (iii) Combined representations on the identical test split (Table~\\ref{tab:ablation}). Combining structured features with text increased PR-AUC from 0.8762 to \\textbf{0.9115 (+3.53\\%)} and slashed False Positives from 28 to just \\textbf{2}, boosting precision from 78.79\\% to \\textbf{97.87\\%}. Figure~\\ref{fig:ablation_fig} illustrates the ablation curves.
+
+\\begin{table}[htbp]
+\\caption{Mandatory Ablation Study on Held-Out Test Set.}
+\\label{tab:ablation}
+\\centering
+\\small
+\\begin{tabular}{lcccccc}
+\\toprule
+\\textbf{Modality Set} & \\textbf{$\\theta^*$} & \\textbf{Prec.} & \\textbf{Rec.} & \\textbf{F1} & \\textbf{PR-AUC} & \\textbf{FP} \\\\
+\\midrule
+Structured-Only & 0.8565 & 0.7818 & 0.6615 & 0.7167 & 0.8220 & 24 \\\\
+Text-Only & 0.6177 & 0.7879 & \\textbf{0.8000} & 0.7939 & 0.8762 & 28 \\\\
+\\textbf{Combined (Both)} & 0.8336 & \\textbf{0.9787} & 0.7077 & \\textbf{0.8214} & \\textbf{0.9115} & \\textbf{2} \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/ablation_study_comparison.png}
+\\caption{Ablation study: PR curves (left) and metric comparisons (right).}
+\\label{fig:ablation_fig}
+\\end{figure}
+
+\\subsection{Task Analysis and Error Interpretation}
+\\textbf{Q1. Failure of Accuracy:} In EMSCAD, 95.16\\% of postings are real. A naive baseline predicting all postings as real achieves \\textbf{95.16\\% accuracy}, yet its fraud recall is exactly 0.0\\% (all 866 frauds missed). PR-AUC and fraud F1-score are the only valid metrics.
+
+\\textbf{Q2. Multimodal Superiority:} Multimodal fusion achieves a \\textbf{0.9115 PR-AUC}, outperforming text-only (0.8762) by +3.53\\% and structured-only (0.8220) by +8.95\\%. Structured metadata filters out false text alarms, driving precision to 97.87\\%.
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/top_indicative_features.png}
+\\caption{Top text n-grams (left) and structured features (right) indicative of fraud.}
+\\label{fig:top_features}
+\\end{figure}
+
+\\textbf{Q3. Indicative Features and False Positives:} Top fraud text n-grams include \\textit{entry level, clerical, administrative assistant, earn, money}, and vague promises of easy online income. Top structured indicators are \\textbf{missing\\_company\\_profile (+0.84 coef)} and \\textbf{logo absence (+0.52 coef)}. \\textit{False Positives:} Legitimate small businesses or independent recruiters lacking corporate logos and detailed profiles were occasionally flagged due to structural sparsity.
+
+\\section{Conclusion}
+Multimodal modeling combining TF-IDF text representations with missingness indicators and categorical metadata yields superior scam recruitment detection (0.9115 PR-AUC, 97.87\\% precision). Validation threshold tuning is vital for combating class skew. Future work will investigate pretrained transformer embeddings and recruiter graph network analysis.
+
+\\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for assistance in structuring the multimodal \\texttt{ColumnTransformer} pipeline, generating Precision-Recall plotting scripts, and formatting comparative tables. All code was run locally end-to-end, all reported numbers match notebook logs, and the student assumes full responsibility for this work.
+
+\\begin{thebibliography}{00}
+\\bibitem{vidros2017} S. Vidros, C. Kolias, G. Kambourakis, and L. Akoglu, ``Automatic detection of online recruitment frauds: Characteristics, methods, and a public dataset,'' \\textit{Future Internet}, vol. 9, no. 1, p. 6, 2017.
+\\bibitem{scikit-learn} F. Pedregosa \\textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \\textit{Journal of Machine Learning Research (JMLR)}, vol. 12, pp. 2825--2830, 2011.
+\\bibitem{ke2017} G. Ke \\textit{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \\textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, pp. 3146--3154, 2017.
+\\end{thebibliography}
+
+\\end{document}
