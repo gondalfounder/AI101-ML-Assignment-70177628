@@ -1,0 +1,167 @@
+\\documentclass[conference]{IEEEtran}
+\\usepackage{cite}
+\\usepackage{amsmath,amssymb,amsfonts}
+\\usepackage{algorithmic}
+\\usepackage{graphicx}
+\\usepackage{textcomp}
+\\usepackage{xcolor}
+\\usepackage{booktabs}
+\\usepackage{microtype}
+\\usepackage{hyperref}
+
+\\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\\begin{document}
+
+\\title{Task [A1]: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+
+\\author{\\IEEEauthorblockN{[Student Name]}
+\\IEEEauthorblockA{\\textit{Department of Intelligent Systems} \\\\
+\\textit{The University of Lahore}\\\\
+Roll No: 70177628 | Section: [Section]\\\\
+Repository: \\url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\\\
+Instructor: Dr. Muhammad Awais, AI Architect}
+}
+
+\\maketitle
+
+\\begin{abstract}
+Automated fine-needle aspirate (FNA) cytology analysis enables rapid, non-invasive breast cancer screening. In clinical oncology, missing a malignant tumor (false negative) is catastrophic, necessitating learning frameworks that prioritize sensitivity without generating excessive false alarms. In this study, we implement an end-to-end machine learning pipeline on the Wisconsin Diagnostic Breast Cancer dataset (569 samples, 30 morphological features), benchmarking five architectures: Logistic Regression, SVM (RBF), Random Forest, $k$-NN, and an MLP. Evaluated strictly on an untouched 20\\% test partition ($N=114$), the tuned SVM (RBF) achieved the highest overall performance with an accuracy of 98.25\\%, malignant recall of 95.24\\%, and an ROC-AUC of 0.9960, while decision-threshold calibration on Logistic Regression successfully elevated recall to 97.62\\% with zero precision degradation.
+\\end{abstract}
+
+\\section{Introduction}
+Breast cancer remains one of the leading causes of cancer-related mortality among women worldwide. Routine fine-needle aspirate (FNA) biopsy provides a minimally invasive mechanism to extract cell tissue from suspicious breast masses. However, manual cytological examination under a microscope is labor-intensive and subject to inter-observer variability. Machine learning applied to digitized FNA nuclear morphology provides objective, rapid, and reproducible diagnostic triage. In this investigation, we developed a leakage-free machine learning workflow that incorporates stratified splitting, pipeline encapsulation, 5-fold cross-validated hyperparameter optimization, and clinical decision-threshold tuning. Our primary empirical finding is that a Support Vector Machine with an RBF kernel reaches a near-optimal ROC-AUC of 0.9960 and 95.24\\% malignant sensitivity, and that systematic decision threshold calibration reduces diagnostic false negatives to a single case without incurring clinical precision penalties.
+
+\\section{Problem Statement}
+Formally, let each patient aspirate be represented as an input feature vector $\\mathbf{x} \\in \\mathbb{R}^{30}$ derived from ten morphological nuclear characteristics across mean, standard error, and extreme (``worst'') aggregations. We formulate the diagnostic task as a supervised binary classification problem: learn a parameterized hypothesis $f: \\mathbb{R}^{30} \\to \\{0, 1\\}$ mapping $\\mathbf{x} \\mapsto y$, where $y = 1$ denotes a \\textbf{Malignant} tumor and $y = 0$ denotes a \\textbf{Benign} condition. The dataset exhibits a natural class imbalance (37.26\\% malignant vs. 62.74\\% benign). Because an untreated malignant tumor poses immediate mortal danger while a false positive merely necessitates secondary histological verification, the asymmetric clinical loss function mandates optimizing \\textbf{Malignant Recall (Sensitivity $\\ge 0.95$)} and \\textbf{ROC-AUC} as primary criteria of success, rendering standard accuracy an unreliable standalone metric.
+
+\\section{Dataset Used}
+We utilized the benchmark Breast Cancer Wisconsin (Diagnostic) dataset from the UCI Machine Learning Repository (ID: 17), loaded directly via Scikit-Learn \\cite{wolberg1995, scikit-learn}. The dataset consists of 569 instances without missing values ($0.0\\%$) or corrupted entries. The 30 continuous real-valued inputs describe cell nucleus properties: radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, and fractal dimension. Each property is summarized across the sample mean, standard error (SE), and largest (``worst'') measurement. Malignancy was coded as the positive target ($y=1, N=212$) and benign as negative ($y=0, N=357$). Preprocessing involved fitting standard feature scaling ($z$-score standardization) strictly within training folds to avoid test leakage.
+
+\\section{Dataset Statistics}
+The empirical properties of the dataset are summarized in Table~\\ref{tab:dataset_stats}. Class proportions reveal moderate imbalance ($1:1.68$). Bivariate correlation analysis across all 30 features revealed substantial multicollinearity: 21 feature pairs exhibited Pearson $|r| > 0.90$. Specifically, radius, perimeter, and area are strongly collinear ($r > 0.99$) due to biological geometric dependence. Figure~\\ref{fig:eda} displays the target class distribution alongside the kernel density distribution of the most discriminative feature, \\textit{worst concave points}, demonstrating clear class separability.
+
+\\begin{table}[htbp]
+\\caption{Wisconsin Diagnostic Breast Cancer Dataset Statistics.}
+\\label{tab:dataset_stats}
+\\centering
+\\small
+\\begin{tabular}{ll}
+\\toprule
+\\textbf{Property} & \\textbf{Value} \\\\
+\\midrule
+Total Samples ($N$) & 569 \\\\
+Features (All continuous numeric) & 30 \\\\
+Target Classes & Binary: Malignant (1) / Benign (0) \\\\
+Class Proportions & Malignant: 212 (37.3\\%), Benign: 357 (62.7\\%) \\\\
+Missing Values & 0 (0.0\\%) \\\\
+Data Partition Split (Train / Test) & 455 (80.0\\%) / 114 (20.0\\%) \\\\
+Stratified Malignant Samples (Train / Test) & 170 / 42 \\\\
+Stratified Benign Samples (Train / Test) & 285 / 72 \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/eda_class_and_feature_distribution.png}
+\\caption{Target class distribution (left) and density separation of worst concave points across benign and malignant diagnoses (right).}
+\\label{fig:eda}
+\\end{figure}
+
+\\section{Methodology}
+\\subsection{Learning Setting and Model Selection}
+We framed the task as supervised binary classification. Five diverse algorithmic paradigms were compared:
+1) \\textit{Logistic Regression (Baseline)}: Linear probabilistic classifier with L2 regularization.
+2) \\textit{Support Vector Classifier (SVM RBF)}: Non-linear maximum-margin hyperplane in Gaussian kernel space.
+3) \\textit{Random Forest}: Bagged ensemble of unpruned decision trees providing non-linear partitioning.
+4) \\textit{$k$-Nearest Neighbors ($k$-NN)}: Non-parametric local distance learning.
+5) \\textit{Multi-Layer Perceptron (MLP)}: Deep neural feed-forward architecture with backpropagation.
+
+\\subsection{Data Split Approach and Leakage Prevention}
+The 569 instances were divided via a stratified 80/20 train/test split with a fixed random seed (\\texttt{SEED = 42}), generating 455 training and 114 held-out test samples. Stratification guaranteed identical class prevalence across partitions. To strictly eliminate data snooping and information leakage, all scaling transformations (\\texttt{StandardScaler}) were integrated directly into \\texttt{sklearn.pipeline.Pipeline} instances. Feature scalers were fitted solely on the training fold during each CV iteration and test evaluation.
+
+\\subsection{Parameter Settings and Tuning}
+Hyperparameter optimization was executed exclusively on the training split using 5-fold Stratified Cross-Validation (\\texttt{GridSearchCV}) maximizing ROC-AUC. Table~\\ref{tab:hyperparams} documents the parameter spaces explored and final optimal configurations.
+
+\\begin{table}[htbp]
+\\caption{Hyperparameter Search Space and Selected Configurations.}
+\\label{tab:hyperparams}
+\\centering
+\\small
+\\begin{tabular}{lll}
+\\toprule
+\\textbf{Model} & \\textbf{Search Space} & \\textbf{Selected Value} \\\\
+\\midrule
+Logistic Reg. & $C \\in \\{10^{-3}, 10^{-2}, 10^{-1}, 1, 10, 10^{2}\\}$ & $C = 1.0$, L2, lbfgs \\\\
+SVM (RBF) & $C \\in \\{0.1, 1, 10, 100\\}$, $\\gamma \\in \\{\\text{scale}, 10^{-2}\\}$ & $C = 10.0$, $\\gamma = 0.01$ \\\\
+Random Forest & Trees $\\in \\{50, 100, 200\\}$, Depth $\\in \\{\\text{None}, 4, 6\\}$ & Trees = 50, Depth = None \\\\
+$k$-NN & $k \\in \\{3, 5, 7, 9, 11\\}$, weights $\\in \\{\\text{unif}, \\text{dist}\\}$ & $k = 11$, distance \\\\
+MLP & Hidden $\\in \\{(50,), (100,), (50, 25)\\}$, $\\alpha \\in \\{10^{-4}, 10^{-3}\\}$ & Hidden = $(100,)$, $\\alpha = 10^{-4}$ \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\section{Results and Analysis}
+
+\\subsection{Comparative Results on Held-out Test Set}
+The five tuned models were evaluated once on the 114 held-out test instances. As presented in Table~\\ref{tab:test_results}, SVM (RBF) achieved the highest overall generalization performance, yielding 98.25\\% accuracy, 100.0\\% precision, 95.24\\% recall, and an F1-score of 0.9756 on the malignant class, with an empirical test ROC-AUC of 0.9960. Logistic Regression matched the identical ROC-AUC (0.9960) with 96.49\\% accuracy, producing only 3 false negatives and 1 false positive at the default threshold $\\theta=0.50$. Figure~\\ref{fig:roc_curve} plots the ROC curves, demonstrating superior discriminatory capacity across all classification paradigms.
+
+\\begin{table}[htbp]
+\\caption{Held-Out Test Set Performance ($N=114$). Best in Bold.}
+\\label{tab:test_results}
+\\centering
+\\scriptsize
+\\begin{tabular}{lcccccc}
+\\toprule
+\\textbf{Model} & \\textbf{Acc.} & \\textbf{Prec.(M)} & \\textbf{Rec.(M)} & \\textbf{F1(M)} & \\textbf{AUC} & \\textbf{CV AUC} \\\\
+\\midrule
+\\textbf{SVM (RBF)} & \\textbf{0.9825} & \\textbf{1.0000} & \\textbf{0.9524} & \\textbf{0.9756} & \\textbf{0.9960} & $0.995 \\pm 0.005$ \\\\
+Random Forest & 0.9737 & \\textbf{1.0000} & 0.9286 & 0.9630 & 0.9940 & $0.989 \\pm 0.006$ \\\\
+Logistic Reg. & 0.9649 & 0.9750 & 0.9286 & 0.9512 & \\textbf{0.9960} & \\textbf{0.996 $\\pm$ 0.005} \\\\
+$k$-NN & 0.9474 & 0.9737 & 0.8810 & 0.9250 & 0.9823 & $0.989 \\pm 0.011$ \\\\
+MLP & 0.9386 & 0.9487 & 0.8810 & 0.9136 & 0.9897 & $0.976 \\pm 0.018$ \\\\
+\\bottomrule
+\\end{tabular}
+\\end{table}
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=0.88\\columnwidth]{figures/model_roc_curves.png}
+\\caption{Receiver Operating Characteristic (ROC) curves on the held-out test partition.}
+\\label{fig:roc_curve}
+\\end{figure}
+
+\\subsection{Threshold Calibration Study}
+Under standard clinical operations, threshold calibration is essential to minimize missed diagnoses. Evaluating the decision threshold $\\theta \\in [0.01, 0.99]$ on Logistic Regression probabilities, we identified an optimal operating point at $\\theta^* = 0.24$. Shifting from $\\theta=0.50$ to $\\theta^*=0.24$ reduced False Negatives from 3 down to \\textbf{1}, elevating malignant recall from 92.86\\% to \\textbf{97.62\\%} (surpassing the $\\ge 0.95$ threshold mandate). Crucially, precision did not decline (remaining at 97.62\\%), yielding a net precision cost of $-0.12\\%$. Figure~\\ref{fig:threshold} depicts the trade-off curve and the resulting calibrated confusion matrix.
+
+\\begin{figure}[htbp]
+\\centering
+\\includegraphics[width=\\columnwidth]{figures/threshold_tuning_tradeoff.png}
+\\caption{Precision-recall trade-off vs. threshold $\\theta$ (left) and calibrated confusion matrix at $\\theta^* = 0.24$ with 97.62\\% malignant recall (right).}
+\\label{fig:threshold}
+\\end{figure}
+
+\\subsection{Feature Importance and Multicollinearity Ablation}
+Standardized coefficients from Logistic Regression and mean Gini impurity reductions from Random Forest revealed that \\textit{worst concave points}, \\textit{worst texture}, and \\textit{worst perimeter} represent the most informative biomarkers for predicting malignancy. Biological indentations in the nuclear envelope strongly indicate aggressive carcinoma.
+
+To investigate whether extreme multicollinearity harmed predictive capability, we conducted an ablation experiment removing six collinear features (mean, worst, and SE of perimeter and area). The reduced 24-feature model achieved identical test performance (Accuracy = 96.49\\%, Recall = 92.86\\%, F1 = 0.9512, ROC-AUC = 0.9960), confirming that L2 regularization inherently stabilizes redundant feature weights and that geometric dimension reduction preserves complete diagnostic fidelity.
+
+\\section{Conclusion}
+This study established an effective, leakage-free diagnostic ML framework on cell-nucleus measurements. SVM with an RBF kernel demonstrated superior discriminative power (98.25\\% accuracy, 0.9960 ROC-AUC), while threshold calibration on Logistic Regression successfully met stringent clinical sensitivity requirements (97.62\\% recall) with zero precision degradation. In future work, multi-institutional clinical validation and conformal prediction frameworks could offer formal patient-specific confidence intervals.
+
+\\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for assistance in structuring the Scikit-Learn pipeline architecture, generating visualization scripts, formatting comparative summary tables, and refining the academic clarity of the report sections. All experiments, metric values, and analyses were executed locally end-to-end, verified directly against notebook outputs, and validated by the student, who assumes full responsibility for the submitted work.
+
+\\begin{thebibliography}{00}
+\\bibitem{wolberg1995} W. N. Street, W. H. Wolberg, and O. L. Mangasarian, ``Nuclear feature extraction for breast tumor diagnosis,'' in \\textit{IS\\&T/SPIE 1993 International Symposium on Electronic Imaging: Science and Technology}, vol. 1905, pp. 861--870, 1993.
+\\bibitem{scikit-learn} F. Pedregosa \\textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \\textit{Journal of Machine Learning Research (JMLR)}, vol. 12, pp. 2825--2830, 2011.
+\\bibitem{uci17} Breast Cancer Wisconsin (Diagnostic) Dataset, UCI Machine Learning Repository, ID: 17, 1995. [Online]. Available: \\url{https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic}.
+\\end{thebibliography}
+
+\\end{document}

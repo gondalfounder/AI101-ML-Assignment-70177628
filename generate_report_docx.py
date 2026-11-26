@@ -9,7 +9,7 @@ from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
-DOCX_OUTPUT_PATH = os.path.join("A1_Breast_Cancer", "report", "source", "A1_Report.docx")
+DOCX_OUTPUT_PATH = os.path.join("A1_Breast_Cancer", "report", "source", "70177628_A1_Report.docx")
 
 doc = Document()
 
@@ -39,7 +39,7 @@ run_title.font.bold = True
 
 p_meta = doc.add_paragraph()
 p_meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-run_meta = p_meta.add_run("[Student Name]  |  Roll No: [Roll Number]  |  Section: [Section]\nRepository: https://github.com/[username]/AI101-ML-Assignment-[RollNo]\nInstructor: Dr. Muhammad Awais, AI Architect")
+run_meta = p_meta.add_run("[Student Name]  |  Roll No: 70177628  |  Section: [Section]\nRepository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628\nInstructor: Dr. Muhammad Awais, AI Architect")
 run_meta.font.name = "Arial"
 run_meta.font.size = Pt(8.5)
 run_meta.font.color.rgb = RGBColor(0x44, 0x44, 0x44)

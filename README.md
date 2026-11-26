@@ -11,15 +11,15 @@
 | Field | Student Details |
 | :--- | :--- |
 | **Student Name** | [Student Name] |
-| **Roll Number** | [Roll Number] |
+| **Roll Number** | 70177628 |
 | **Section** | [Section] |
-| **GitHub Repository** | `https://github.com/[username]/AI101-ML-Assignment-[RollNo]` |
+| **GitHub Repository** | `https://github.com/gondalfounder/AI101-ML-Assignment-70177628` |
 
 ### Tasks Attempted (One per Pool)
 
 | Pool | Task ID | Task Description | Primary Metric | Notebook Link | Report Link |
 | :--- | :---: | :--- | :---: | :--- | :--- |
-| **Pool A (Numerical)** | **A1** | Breast Cancer Diagnosis from Cell-Nucleus Measurements | Recall (Malignant), F1, ROC-AUC | [A1_notebook.ipynb](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/A1_notebook.ipynb) | [A1_Report.pdf](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/report/A1_Report.pdf) |
+| **Pool A (Numerical)** | **A1** | Breast Cancer Diagnosis from Cell-Nucleus Measurements | Recall (Malignant), F1, ROC-AUC | [A1_notebook.ipynb](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/A1_notebook.ipynb) | [70177628_A1_Report.pdf](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/report/70177628_A1_Report.pdf) |
 | **Pool B (Mixed)** | **B1** | Detecting Fraudulent Job Postings | F1 (Fraud), PR-AUC | *(In Progress)* | *(In Progress)* |
 | **Pool C (Seq2Seq)** | **C2** | Abstractive News Summarisation (BBC XSum) | ROUGE-1/2/L | *(In Progress)* | *(In Progress)* |
 
@@ -28,7 +28,7 @@
 ## Repository Structure
 
 ```text
-AI101-ML-Assignment-[RollNo]/
+AI101-ML-Assignment-70177628/
 |-- README.md
 |-- AI_DISCLOSURE.md
 |-- requirements.txt
@@ -46,10 +46,10 @@ AI101-ML-Assignment-[RollNo]/
 |   |   |-- threshold_tuning_tradeoff.png
 |   |   `-- feature_importance_analysis.png
 |   `-- report/
-|       |-- A1_Report.pdf          <- Exact 2-page IEEE double-column PDF report
+|       |-- 70177628_A1_Report.pdf  <- Exact 2-page IEEE double-column PDF report
 |       `-- source/
-|           |-- A1_Report.tex      <- LaTeX source (Overleaf ready)
-|           `-- A1_Report.docx     <- Word (.docx) source
+|           |-- 70177628_A1_Report.tex <- LaTeX source (Overleaf ready)
+|           `-- 70177628_A1_Report.docx <- Word (.docx) source
 |-- B1_Fake_Job_Postings/          <- (Upcoming Pool B task)
 `-- C2_News_Summarisation/         <- (Upcoming Pool C task)
 ```

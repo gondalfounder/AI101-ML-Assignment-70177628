@@ -12,7 +12,7 @@ from reportlab.platypus import (
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 
-PDF_OUTPUT_PATH = os.path.join("A1_Breast_Cancer", "report", "A1_Report.pdf")
+PDF_OUTPUT_PATH = os.path.join("A1_Breast_Cancer", "report", "70177628_A1_Report.pdf")
 
 # Dimensions in points
 PAGE_WIDTH, PAGE_HEIGHT = A4
@@ -134,7 +134,7 @@ story.append(Paragraph("THE UNIVERSITY OF LAHORE • DEPARTMENT OF INTELLIGENT S
 story.append(Spacer(1, 2))
 story.append(Paragraph("<b>Task [A1]: Breast Cancer Diagnosis from Cell-Nucleus Measurements</b>", title_style))
 story.append(Spacer(1, 2))
-story.append(Paragraph("[Student Name] &nbsp;|&nbsp; Roll No: [Roll Number] &nbsp;|&nbsp; Section: [Section]<br/>Repository: https://github.com/[username]/AI101-ML-Assignment-[RollNo]<br/>Instructor: Dr. Muhammad Awais, AI Architect", meta_style))
+story.append(Paragraph("[Student Name] &nbsp;|&nbsp; Roll No: 70177628 &nbsp;|&nbsp; Section: [Section]<br/>Repository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628<br/>Instructor: Dr. Muhammad Awais, AI Architect", meta_style))
 story.append(Spacer(1, 4))
 
 rule_data = [['']]
