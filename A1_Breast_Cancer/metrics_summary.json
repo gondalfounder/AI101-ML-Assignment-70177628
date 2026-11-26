@@ -1,0 +1,113 @@
+{
+    "dataset_stats": {
+        "total_samples": 569,
+        "features": 30,
+        "malignant_count": 212,
+        "benign_count": 357,
+        "malignant_pct": 37.258347978910365,
+        "benign_pct": 62.741652021089635,
+        "missing_values": 0,
+        "train_samples": 455,
+        "test_samples": 114
+    },
+    "test_metrics": [
+        {
+            "Model": "Logistic Regression",
+            "Accuracy": 0.9649122807017544,
+            "Precision (Malignant)": 0.975,
+            "Recall (Malignant)": 0.9285714285714286,
+            "F1 (Malignant)": 0.9512195121951219,
+            "ROC-AUC": 0.996031746031746,
+            "CV ROC-AUC": "0.996 +/- 0.005",
+            "TP": 39,
+            "FP": 1,
+            "FN": 3,
+            "TN": 71
+        },
+        {
+            "Model": "SVM (RBF)",
+            "Accuracy": 0.9824561403508771,
+            "Precision (Malignant)": 1.0,
+            "Recall (Malignant)": 0.9523809523809523,
+            "F1 (Malignant)": 0.975609756097561,
+            "ROC-AUC": 0.996031746031746,
+            "CV ROC-AUC": "0.995 +/- 0.005",
+            "TP": 40,
+            "FP": 0,
+            "FN": 2,
+            "TN": 72
+        },
+        {
+            "Model": "Random Forest",
+            "Accuracy": 0.9736842105263158,
+            "Precision (Malignant)": 1.0,
+            "Recall (Malignant)": 0.9285714285714286,
+            "F1 (Malignant)": 0.9629629629629629,
+            "ROC-AUC": 0.9940476190476191,
+            "CV ROC-AUC": "0.989 +/- 0.006",
+            "TP": 39,
+            "FP": 0,
+            "FN": 3,
+            "TN": 72
+        },
+        {
+            "Model": "k-NN",
+            "Accuracy": 0.9473684210526315,
+            "Precision (Malignant)": 0.9736842105263158,
+            "Recall (Malignant)": 0.8809523809523809,
+            "F1 (Malignant)": 0.925,
+            "ROC-AUC": 0.982308201058201,
+            "CV ROC-AUC": "0.989 +/- 0.011",
+            "TP": 37,
+            "FP": 1,
+            "FN": 5,
+            "TN": 71
+        },
+        {
+            "Model": "MLP (Neural Net)",
+            "Accuracy": 0.9385964912280702,
+            "Precision (Malignant)": 0.9487179487179487,
+            "Recall (Malignant)": 0.8809523809523809,
+            "F1 (Malignant)": 0.9135802469135802,
+            "ROC-AUC": 0.9897486772486772,
+            "CV ROC-AUC": "0.976 +/- 0.018",
+            "TP": 37,
+            "FP": 2,
+            "FN": 5,
+            "TN": 70
+        }
+    ],
+    "threshold_study": {
+        "default_threshold": 0.5,
+        "default_recall": 0.9285714285714286,
+        "default_precision": 0.975,
+        "default_f1": 0.9512195121951219,
+        "default_fn": 3,
+        "default_fp": 1,
+        "target_threshold": 0.23653266331658293,
+        "target_recall": 0.9761904761904762,
+        "target_precision": 0.9761904761904762,
+        "target_f1": 0.9761904761904762,
+        "target_fn": 1,
+        "target_fp": 1,
+        "precision_cost_pct": -0.11904761904761862
+    },
+    "multicollinearity_ablation": {
+        "dropped_features": [
+            "mean perimeter",
+            "mean area",
+            "worst perimeter",
+            "worst area",
+            "perimeter error",
+            "area error"
+        ],
+        "original_acc": 0.9649122807017544,
+        "original_rec": 0.9285714285714286,
+        "original_f1": 0.9512195121951219,
+        "original_auc": 0.996031746031746,
+        "reduced_acc": 0.9649122807017544,
+        "reduced_rec": 0.9285714285714286,
+        "reduced_f1": 0.9512195121951219,
+        "reduced_auc": 0.996031746031746
+    }
+}
