@@ -1,0 +1,22 @@
+# Python / Virtual Environment
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Data and large weights
+data/*.csv
+data/*.zip
+*.pt
+*.bin
+*.h5
+*.pkl
+*.parquet
+*.arrow
+
+# OS specific
+.DS_Store
+Thumbs.db
