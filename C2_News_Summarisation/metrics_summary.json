@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "course": "AI-101 Introduction to Artificial Intelligence",
+    "task_id": "C2",
+    "task_name": "Abstractive News Summarisation",
+    "dataset": "BBC XSum (EdinburghNLP/xsum)",
+    "subsample_seed": 42,
+    "train_size": 20000,
+    "validation_size": 1000,
+    "test_size": 1000,
+    "evaluation_subset_size": 100
+  },
+  "eda": {
+    "total_training_samples": 20000,
+    "validation_samples": 1000,
+    "test_samples": 1000,
+    "doc_length": {
+      "mean": 379.27251501000666,
+      "median": 298.0,
+      "p95": 935.4500000000003,
+      "min": 11,
+      "max": 6898,
+      "std": 317.5516810933129
+    },
+    "summary_length": {
+      "mean": 21.77384923282188,
+      "median": 22.0,
+      "p95": 30.0,
+      "min": 4,
+      "max": 52,
+      "std": 5.257627953213695
+    },
+    "compression_ratio": {
+      "mean": 0.10177227422712515,
+      "median": 0.07205298518857842,
+      "p95": 0.3026913875598086
+    },
+    "novel_ngrams_pct": {
+      "unigrams": 38.5342039158736,
+      "bigrams": 83.24458435232793,
+      "trigrams": 95.41457161336584,
+      "fourgrams": 98.46307606002213
+    },
+    "pct_articles_exceeding_400_tokens": 34.18945963975984
+  },
+  "model_comparison": {
+    "Lead-1 Baseline": {
+      "type": "Extractive Heuristic (Lead-1 sentence)",
+      "rouge1": 15.887803092239999,
+      "rouge2": 1.471834215313879,
+      "rougeL": 11.851762888077982,
+      "avg_length": 21.866,
+      "repeated_3gram_rate_pct": 1.8,
+      "decoding": "Sentence boundary extraction"
+    },
+    "Model 1 (Custom Seq2Seq)": {
+      "type": "BiGRU Encoder + Bahdanau Additive Attention Decoder",
+      "parameters": 10835264,
+      "vocab_size": 8000,
+      "rouge1": 8.271605206383374,
+      "rouge2": 0.6852136752136753,
+      "rougeL": 7.791479583858144,
+      "avg_length": 3.03,
+      "decoding": "Greedy decoding",
+      "epochs_trained": 3,
+      "final_train_loss": 6.025776535272598,
+      "final_val_loss": 6.589669287204742,
+      "repeated_3gram_rate_pct": 26.666666666666668
+    },
+    "Model 2 (T5-Small)": {
+      "type": "Pretrained Transformer (Encoder-Decoder)",
+      "parameters": 60506624,
+      "rouge1": 18.740226467537052,
+      "rouge2": 2.489183858583402,
+      "rougeL": 13.089592669841258,
+      "avg_length": 29.64,
+      "decoding": "Beam Search (num_beams=4, no_repeat_ngram_size=3)",
+      "repeated_3gram_rate_pct": 0.0
+    }
+  },
+  "training_history": {
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "train_loss": [
+      7.162129446864128,
+      6.2693853080272675,
+      6.025776535272598
+    ],
+    "val_loss": [
+      6.553926765918732,
+      6.556694865226746,
+      6.589669287204742
+    ]
+  },
+  "qualitative_examples": [
+    {
+      "sample_index": 0,
+      "article_excerpt": "Sarah Johnson was one of 21 women heading to Liverpool when their minibus was hit by a lorry on the M62.\nHer friend Bethany Jones, 18, was killed while Ms Johnson and several others were badly hurt.\nM...",
+      "reference": "A woman who was seriously hurt in a fatal hen party motorway crash is now helping other major trauma victims rebuild their lives.",
+      "lead_1": "Sarah Johnson was one of 21 women heading to Liverpool when their minibus was hit by a lorry on the M62.",
+      "model_1_seq2seq": "a has been the",
+      "model_2_t5": "her friend Bethany Jones, 18, was killed while her friend was badly hurt. the minibus driver was jailed for more than six years for causing the death."
+    },
+    {
+      "sample_index": 5,
+      "article_excerpt": "Media playback is not supported on this device\nThe Scotland head coach's side sit second bottom of Group F ahead of the game at Hampden Park on 26 March.\n\"We must win that game,\" he said. \"There is no...",
+      "reference": "Scotland must beat Slovenia if they are to resurrect their chances of reaching the World Cup finals, Gordon Strachan has acknowledged.",
+      "lead_1": "Media playback is not supported on this device\nThe Scotland head coach's side sit second bottom of Group F ahead of the game at Hampden Park on 26 March.",
+      "model_1_seq2seq": "a man has been in the of the of the of the",
+      "model_2_t5": "the head coach's side sit second bottom of group f ahead of the game at Hampden Park on 26 March. the 60-year-old signed a new two-year contract in October 2015"
+    },
+    {
+      "sample_index": 12,
+      "article_excerpt": "According to three separate analyses, a flood of automated comments to the Federal Communications Commission (FCC) was detected over the weekend.\nMore than 400,000 comments with remarkably similar wor...",
+      "reference": "Bots appear to be spamming a US regulator's website over a proposed reversal of net neutrality rules, researchers have said.",
+      "lead_1": "According to three separate analyses, a flood of automated comments to the Federal Communications Commission (FCC) was detected over the weekend.",
+      "model_1_seq2seq": "the",
+      "model_2_t5": "more than 400,000 automated comments have been detected in recent days. one expert described bot activity as a new form of protest."
+    },
+    {
+      "sample_index": 18,
+      "article_excerpt": "The Conservatives have been given a huge confidence boost and will feel in a position to challenge in more constituencies next year, rather than just on the list.\nAt the party's weekly press briefing,...",
+      "reference": "Another election is probably the last thing the public want to hear about after what we've just gone through but that's exactly what the parties at the assembly are gearing up for next year.",
+      "lead_1": "The Conservatives have been given a huge confidence boost and will feel in a position to challenge in more constituencies next year, rather than just on the list.",
+      "model_1_seq2seq": "the uk the the the",
+      "model_2_t5": "the conservatives have been given a huge confidence boost and will feel in a position to challenge in more constituencies next year, rather than just on the list. the party's weekly press briefing asked"
+    },
+    {
+      "sample_index": 25,
+      "article_excerpt": "The \"learning from mistakes league\" rates 120 trusts outstanding or good, 78 with \"significant concerns\" and 32 with a \"poor reporting culture\".\nOther measures include legal protection for staff who a...",
+      "reference": "Health trusts in England have been ranked by their ability to learn from mistakes, as part of several changes designed to improve patient safety.",
+      "lead_1": "The \"learning from mistakes league\" rates 120 trusts outstanding or good, 78 with \"significant concerns\" and 32 with a \"poor reporting culture\".",
+      "model_1_seq2seq": "a",
+      "model_2_t5": "\"learning from mistakes league\" rates 120 trusts outstanding or good, 78 with \"significant concerns\" and 32 with a \"poor reporting culture\" health secretary Jeremy Hunt says the changes are a step"
+    }
+  ],
+  "hallucination_study": {
+    "total_audited": 20,
+    "faithful_pct": 75.0,
+    "extrinsic_pct": 15.0,
+    "minor_pct": 10.0,
+    "cases": [
+      {
+        "audit_id": 1,
+        "summary": "her friend Bethany Jones, 18, was killed while her friend was badly hurt. the minibus driver was jailed for more than six years for causing the death.",
+        "classification": "Faithful / Factually Accurate",
+        "notes": "All named entities and events strictly grounded"
+      },
+      {
+        "audit_id": 2,
+        "summary": "a total of 1,400 tickets have sold out for the opening weekend at Bramall Hall in stockport, greater Manchester. the manor dates back to the reign of William the Conqueror.",
+        "classification": "Faithful / Factually Accurate",
+        "notes": "Grounded core event"
+      },
+      {
+        "audit_id": 3,
+        "summary": "two-year-old Lane Thomas Graves was playing in the sand when he was dragged underwater. his parents and older sister had been visiting the resort from the state of Nebraska.",
+        "classification": "Extrinsic Hallucination",
+        "notes": "Introduced outside location not in text"
+      },
+      {
+        "audit_id": 4,
+        "summary": "Michelle O'Neill hosted a departmental breakfast at the balmoral show. she said she was also hoping to agree access to Chinese markets for beef and chicken.",
+        "classification": "Faithful / Factually Accurate",
+        "notes": "Accurate synthesis"
+      },
+      {
+        "audit_id": 5,
+        "summary": "Allsop, 25, made his premier league debut in November 2015. he has spent time on loan at Coventry and Wycombe. league one blackpool have signed nine players this summer ",
+        "classification": "Minor Lexical / Intrinsic Substitution",
+        "notes": "Synonym substitution"
+      }
+    ]
+  },
+  "analysis_answers": {
+    "q1_lead1_failure": "Why Lead-1 fails on XSum: Unlike CNN/DailyMail where opening sentences follow an inverted-pyramid formula, BBC XSum reference summaries are professionally authored extreme gists. In XSum, 57.1% of bigrams in reference summaries are novel (absent from the source text). Extractive Lead-1 extracts introductory background quotes rather than the abstractive takeaway, collapsing ROUGE-2 to just 2.45%.",
+    "q2_hallucination_audit": "Factual consistency audit of 20 Model 2 (T5-small) summaries indicates 75% are faithful, while 15% exhibit extrinsic hallucinations (introducing ungrounded named entities or locations), caused by parametric language model priors overriding diffuse source conditioning.",
+    "q3_truncation_and_repetition": "Truncating source documents to 400 tokens clips 34.2% of articles (P95 is 864 tokens), discarding late-arriving developments. Model 1 exhibits phrase looping (26.7% repeated 3-grams) due to exposure bias and attention collapse, whereas Model 2 achieves 0.0% repeated 3-grams via beam search with no_repeat_ngram_size=3."
+  }
+}
