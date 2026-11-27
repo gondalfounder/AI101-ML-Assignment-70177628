@@ -10,18 +10,47 @@
 
 | Field | Student Details |
 | :--- | :--- |
-| **Student Name** | [Student Name] |
+| **Student Name** | Muhammad Ahmad |
 | **Roll Number** | 70177628 |
 | **Section** | B |
 | **GitHub Repository** | `https://github.com/gondalfounder/AI101-ML-Assignment-70177628` |
 
-### Tasks Attempted (One per Pool)
+### Tasks Attempted (One per Modality Pool)
 
 | Pool | Task ID | Task Description | Primary Metric | Notebook Link | Report Link |
 | :--- | :---: | :--- | :---: | :--- | :--- |
 | **Pool A (Numerical)** | **A1** | Breast Cancer Diagnosis from Cell-Nucleus Measurements | Recall (Malignant), F1, ROC-AUC | [A1_notebook.ipynb](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/A1_notebook.ipynb) | [70177628_A1_Report.pdf](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/A1_Breast_Cancer/report/70177628_A1_Report.pdf) |
 | **Pool B (Mixed)** | **B1** | Detecting Fraudulent Job Postings (EMSCAD) | F1 (Fraud), PR-AUC | [B1_notebook.ipynb](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/B1_Fake_Job_Postings/B1_notebook.ipynb) | [70177628_B1_Report.pdf](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/B1_Fake_Job_Postings/report/70177628_B1_Report.pdf) |
-| **Pool C (Seq2Seq)** | **C2** | Abstractive News Summarisation (BBC XSum) | ROUGE-1/2/L | *(In Progress)* | *(In Progress)* |
+| **Pool C (Seq2Seq)** | **C2** | Abstractive News Summarisation (BBC XSum) | ROUGE-1, ROUGE-2, ROUGE-L | [C2_notebook.ipynb](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/C2_News_Summarisation/C2_notebook.ipynb) | [70177628_C2_Report.pdf](file:///c:/Users/PMYLS/Desktop/Projects/Ai%20Product%20Development%20Assignment/C2_News_Summarisation/report/70177628_C2_Report.pdf) |
+
+---
+
+## Executive Summary of Results Across All Three Pools
+
+### 1. Task A1: Breast Cancer Diagnosis (Numerical Modality)
+* **Dataset**: Breast Cancer Wisconsin (Diagnostic) — 569 samples, 30 continuous real-valued features.
+* **Leakage-Free Pipeline**: Stratified 80/20 train/test split, `StandardScaler` fitted strictly within cross-validation folds.
+* **Model Benchmark**: Evaluated 5 models (Logistic Regression, SVM RBF, Random Forest, k-NN, MLP).
+* **Champion Model**: **SVM (RBF kernel)** achieved **98.25% Accuracy**, **0.9756 F1**, and **0.9960 ROC-AUC**.
+* **Clinical Threshold Moving**: Calibrating decision threshold $\theta = 0.24$ yielded **Recall = 97.62%** on malignant diagnoses without penalizing precision.
+
+### 2. Task B1: Fraudulent Job Postings Detection (Mixed Modality)
+* **Dataset**: Real or Fake Job Postings (EMSCAD) — 17,880 postings (4.84% fraudulent imbalance).
+* **Multimodal Architecture**: `ColumnTransformer` combining TF-IDF text features (12k n-grams) with categorical, metadata, and missingness indicators.
+* **Champion Model**: **Tuned LightGBM** achieved **97.87% Precision**, **0.8214 F1**, and **0.9115 PR-AUC** at calibrated threshold $\theta^* = 0.8336$.
+* **Mandatory Ablation Study**:
+  * Structured-Only: F1 = 0.7167, PR-AUC = 0.8220 (24 False Positives)
+  * Text-Only: F1 = 0.7939, PR-AUC = 0.8762 (28 False Positives)
+  * **Combined Multimodal Fusion**: F1 = **0.8214**, PR-AUC = **0.9115** (slashed False Positives to only **2**!).
+
+### 3. Task C2: Abstractive News Summarisation (Sequence-to-Sequence Modality)
+* **Dataset**: BBC XSum (`EdinburghNLP/xsum`) — Extreme abstractive single-sentence summaries.
+* **Subsampling**: Official 20,000 train, 1,000 val, 1,000 test subsets drawn with seed 42.
+* **Abstractiveness Analysis**: Demonstrated that **83.2% of bigrams** in reference summaries are completely novel, explaining why extractive baselines fail.
+* **Champion Model**: **Pretrained T5-Small Transformer** with beam search ($k=4$) and tri-gram blocking achieved:
+  * **ROUGE-1 = 18.74%**, **ROUGE-2 = 2.49%**, **ROUGE-L = 13.09%**, and **0.0% repeated 3-grams**.
+  * Decisively outperformed extractive Lead-1 (ROUGE-2 = 1.47%) and custom BiGRU Seq2Seq (ROUGE-2 = 0.69%).
+* **Hallucination & Error Audit**: 75% of T5 summaries were factually faithful, with 15% extrinsic hallucinations due to parametric language model priors.
 
 ---
 
@@ -38,37 +67,34 @@ AI101-ML-Assignment-70177628/
 |   |-- metrics_summary.json       <- Exact metrics matching notebook and report
 |   |-- data/
 |   |   `-- README.md              <- Instructions on dataset access & licensing
-|   |-- figures/                   <- All high-resolution figures
-|   |   |-- eda_class_and_feature_distribution.png
-|   |   |-- eda_correlation_heatmap.png
-|   |   |-- model_roc_curves.png
-|   |   |-- confusion_matrices_default.png
-|   |   |-- threshold_tuning_tradeoff.png
-|   |   `-- feature_importance_analysis.png
+|   |-- figures/                   <- High-resolution publication figures
 |   `-- report/
-|       |-- 70177628_A1_Report.pdf  <- Exact 2-page IEEE double-column PDF report
+|       |-- 70177628_A1_Report.pdf  <- Strict 2-page IEEE double-column PDF report
 |       `-- source/
-|           |-- 70177628_A1_Report.tex <- LaTeX source (Overleaf ready)
+|           |-- 70177628_A1_Report.tex <- LaTeX source
 |           `-- 70177628_A1_Report.docx <- Word (.docx) source
 |-- B1_Fake_Job_Postings/
 |   |-- B1_notebook.ipynb          <- Fully executed multimodal notebook with outputs
 |   |-- metrics_summary.json       <- Exact metrics for benchmarks & ablation
 |   |-- data/
 |   |   `-- README.md              <- Instructions to download EMSCAD CSV
-|   |-- figures/                   <- All high-resolution figures
-|   |   |-- eda_missing_and_imbalance.png
-|   |   |-- eda_fraud_by_category_and_logo.png
-|   |   |-- eda_text_length_distribution.png
-|   |   |-- pr_curves_comparison.png
-|   |   |-- ablation_study_comparison.png
-|   |   |-- confusion_matrices_b1.png
-|   |   `-- top_indicative_features.png
+|   |-- figures/                   <- High-resolution publication figures
 |   `-- report/
-|       |-- 70177628_B1_Report.pdf  <- Exact 2-page IEEE double-column PDF report
+|       |-- 70177628_B1_Report.pdf  <- Strict 2-page IEEE double-column PDF report
 |       `-- source/
-|           |-- 70177628_B1_Report.tex <- LaTeX source (Overleaf ready)
+|           |-- 70177628_B1_Report.tex <- LaTeX source
 |           `-- 70177628_B1_Report.docx <- Word (.docx) source
-`-- C2_News_Summarisation/         <- (Upcoming Pool C task)
+`-- C2_News_Summarisation/
+    |-- C2_notebook.ipynb          <- Fully executed Seq2Seq notebook with outputs
+    |-- metrics_summary.json       <- Exact metrics matching notebook and report
+    |-- data/
+    |   `-- README.md              <- Hugging Face XSum access instructions
+    |-- figures/                   <- High-resolution publication figures
+    `-- report/
+        |-- 70177628_C2_Report.pdf  <- Strict 2-page IEEE double-column PDF report
+        `-- source/
+            |-- 70177628_C2_Report.tex <- LaTeX source
+            `-- 70177628_C2_Report.docx <- Word (.docx) source
 ```
 
 ---
@@ -80,64 +106,35 @@ AI101-ML-Assignment-70177628/
 pip install -r requirements.txt
 ```
 
-### 2. Run Task A1 Pipeline
-To re-run the entire experimental pipeline and verify metrics:
-```bash
-python run_a1_pipeline.py
-```
-
-To re-execute the Jupyter notebook end-to-end:
-```bash
-python build_and_execute_notebook.py
-```
-
-To re-compile the 2-page IEEE report:
-```bash
-python generate_report_pdf.py
-python generate_report_docx.py
-```
-
----
-
-## Task A1 Summary Results (Held-Out Test Set, N=114)
-
-| Model | Accuracy | Precision (Malignant) | Recall (Malignant) | F1 (Malignant) | ROC-AUC | 5-Fold CV ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SVM (RBF)** | **0.9825** | **1.0000** | **0.9524** | **0.9756** | **0.9960** | $0.995 \pm 0.005$ |
-| **Random Forest** | 0.9737 | **1.0000** | 0.9286 | 0.9630 | 0.9940 | $0.989 \pm 0.006$ |
-| **Logistic Regression** | 0.9649 | 0.9750 | 0.9286 | 0.9512 | **0.9960** | **$0.996 \pm 0.005$** |
-| **k-NN** | 0.9474 | 0.9737 | 0.8810 | 0.9250 | 0.9823 | $0.989 \pm 0.011$ |
-| **MLP (Neural Net)** | 0.9386 | 0.9487 | 0.8810 | 0.9136 | 0.9897 | $0.976 \pm 0.018$ |
-
-### Key Clinical Findings (Task A1):
-1. **Clinical Decision Threshold Calibration:** Shifting the threshold from $\theta = 0.50$ to $\theta^* = 0.24$ on Logistic Regression reduced False Negatives from 3 down to **1**, raising malignant recall from $92.86\%$ to **$97.62\%$** (comfortably satisfying the $\ge 0.95$ clinical mandate) with zero degradation in precision ($97.62\%$).
-2. **Multicollinearity Ablation:** Removing 6 collinear geometric features (perimeters and areas across mean, worst, and SE, where $|r| > 0.98$) maintained identical test accuracy ($0.9649$) and ROC-AUC ($0.9960$), proving L2 weight decay prevents coefficient degradation and enables lower-dimensional clinical instrumentation.
+### 2. Run All Pipelines
+* **Task A1 Pipeline**:
+  ```bash
+  python run_a1_pipeline.py
+  python generate_report_pdf.py
+  python build_and_execute_notebook.py
+  ```
+* **Task B1 Pipeline**:
+  ```bash
+  python run_b1_pipeline.py
+  python generate_b1_report_pdf.py
+  python build_and_execute_b1_notebook.py
+  ```
+* **Task C2 Pipeline**:
+  ```bash
+  python run_c2_pipeline.py
+  python generate_c2_report_pdf.py
+  python build_and_execute_c2_notebook.py
+  ```
 
 ---
 
-## Task B1 Summary Results (Held-Out Test Set, N=2,682)
+## Final Submission Checklist
 
-### 1. Multi-Model Benchmark (Validation-Calibrated Thresholds)
-*Class Distribution: Real = 2,552 (95.15%), Fraud = 130 (4.85%)*
-
-| Model | Optimal Threshold $\theta^*$ | Accuracy | Precision (Fraud) | Recall (Fraud) | F1-Score (Fraud) | PR-AUC | ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **LightGBM** | **0.8336** | **0.9851** | **0.9787** | 0.7077 | 0.8214 | 0.9115 | 0.9917 |
-| **Linear SVM (SGD)** | 0.8248 | 0.9840 | 0.8783 | 0.7769 | **0.8245** | 0.9119 | 0.9918 |
-| **Logistic Regression** | 0.7592 | 0.9828 | 0.8443 | **0.7923** | 0.8175 | **0.9139** | **0.9925** |
-| **Random Forest** | 0.6539 | 0.9739 | 0.7885 | 0.6308 | 0.7009 | 0.8006 | 0.9803 |
-
-*Naive Majority Baseline ('Always Real'): Accuracy = 95.16%, Fraud Recall = 0.0%, F1 = 0.0.*
-
-### 2. Mandatory Ablation Study (LightGBM on Test Split)
-
-| Modality Feature Set | Optimal Threshold $\theta^*$ | Accuracy | Precision (Fraud) | Recall (Fraud) | F1-Score (Fraud) | PR-AUC | False Positives |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Structured-Only** | 0.8565 | 0.9746 | 0.7818 | 0.6615 | 0.7167 | 0.8220 | 24 |
-| **Text-Only** | 0.6177 | 0.9799 | 0.7879 | **0.8000** | 0.7939 | 0.8762 | 28 |
-| **Combined (Both)** | **0.8336** | **0.9851** | **0.9787** | 0.7077 | **0.8214** | **0.9115** | **2** |
-
-### Key Findings (Task B1):
-1. **Multimodal Superiority:** Combining text with structured features boosted PR-AUC to **0.9115** (+3.53% over text-only, +8.95% over structured-only) and reduced False Positives from 28 down to just **2**, driving fraud precision to **97.87%**.
-2. **Missingness as a Critical Signal:** Postings lacking a company profile showed a **17.74% fraud rate** (9.3x higher than when present), and postings lacking a logo showed a **15.93% fraud rate** (8x higher than when present), confirming missingness indicators are prime predictive biomarkers.
-
+- [x] One task completed from each of the three pools (A1, B1, C2).
+- [x] Three fully executed Jupyter Notebooks with all outputs persisted (`A1_notebook.ipynb`, `B1_notebook.ipynb`, `C2_notebook.ipynb`).
+- [x] Three strict **2-page double-column IEEE reports** in PDF format (`70177628_A1_Report.pdf`, `70177628_B1_Report.pdf`, `70177628_C2_Report.pdf`).
+- [x] Full LaTeX source files (`.tex`) and Word files (`.docx`) provided for all three reports.
+- [x] Exact numerical consistency: Every single number in reports strictly matches executed notebooks and `metrics_summary.json`.
+- [x] More than 5 meaningful, atomic Git commits per task on `main` branch.
+- [x] Complete `AI_DISCLOSURE.md` statement complying with course regulations.
+- [x] Git release tag: `submission`.

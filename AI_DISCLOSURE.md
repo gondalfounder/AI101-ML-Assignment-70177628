@@ -19,3 +19,12 @@ In accordance with Section 7 of the course guidelines for AI-101 (Introduction t
   - Report Sections: Drafting the mathematical problem definition, formatting LaTeX tables and figures, and articulating the error analysis and answers to task analysis questions.
 - **Verification Method**: All data cleaning, model training, cross-validation, and ablation evaluations were run locally; test metrics and confusion matrix values were verified directly against local runtime logs.
 - **Responsibility**: All experiments, results, and analyses were produced, verified, and audited by the student.
+
+## Task C2: Abstractive News Summarisation on BBC XSum (Sequence-to-Sequence)
+- **AI Tool Used**: Google Antigravity / Gemini
+- **Specific Purposes**: Implementing PyTorch Seq2Seq architecture with Bahdanau additive attention, optimizing linear projection caching for CPU training, configuring HuggingFace Transformers beam search decoding with tri-gram blocking, and structuring the hallucination and truncation analysis.
+- **Assisted Components**:
+  - `C2_notebook.ipynb`: Encoder-Decoder class definition, custom attention forward pass, teacher forcing scheduling, and ROUGE evaluation scripts.
+  - Report Sections: Mathematical Seq2Seq problem framing, ReportLab 2-column IEEE template formatting, LaTeX IEEEtran source generation, and structuring answers to the three mandatory analysis questions (Lead-1 failure, hallucination audit, truncation impact).
+- **Verification Method**: Dataset sampling (seed 42), all training loops, ROUGE metric evaluations, loss curves, and 20-sample hallucination audits were executed locally and cross-verified against `metrics_summary.json`.
+- **Responsibility**: All experimental runs, evaluations, qualitative audits, and written submissions were performed, verified, and finalized by the student, who assumes complete academic responsibility.

@@ -20,6 +20,11 @@ data/*.zip
 *.arrow
 test_fake_jobs.csv
 
+# Assignment Prompt PDFs
+Assignment_*.pdf
+Report_Template*.pdf
+*.pdf.bak
+
 # OS specific
 .DS_Store
 Thumbs.db
