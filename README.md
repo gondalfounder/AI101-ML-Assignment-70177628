@@ -106,25 +106,22 @@ AI101-ML-Assignment-70177628/
 pip install -r requirements.txt
 ```
 
-### 2. Run All Pipelines
-* **Task A1 Pipeline**:
+### 2. Execute Notebooks
+Each task is self-contained within its respective Jupyter Notebook, pre-executed with all cell outputs, tables, and visualization figures saved:
+* **Task A1 (Numerical)**:
   ```bash
-  python run_a1_pipeline.py
-  python generate_report_pdf.py
-  python build_and_execute_notebook.py
+  jupyter notebook A1_Breast_Cancer/A1_notebook.ipynb
   ```
-* **Task B1 Pipeline**:
+* **Task B1 (Mixed)**:
   ```bash
-  python run_b1_pipeline.py
-  python generate_b1_report_pdf.py
-  python build_and_execute_b1_notebook.py
+  jupyter notebook B1_Fake_Job_Postings/B1_notebook.ipynb
   ```
-* **Task C2 Pipeline**:
+* **Task C2 (Seq2Seq)**:
   ```bash
-  python run_c2_pipeline.py
-  python generate_c2_report_pdf.py
-  python build_and_execute_c2_notebook.py
+  jupyter notebook C2_News_Summarisation/C2_notebook.ipynb
   ```
+
+All notebooks can be executed sequentially from top to bottom in Jupyter Lab, Jupyter Notebook, VS Code, or Google Colab.
 
 ---
 
