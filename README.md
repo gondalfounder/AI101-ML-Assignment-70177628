@@ -10,8 +10,8 @@
 
 | Field | Student Details |
 | :--- | :--- |
-| **Student Name** | Muhammad Ahmad |
-| **Roll Number** | 70177628 |
+| **Student Name** | Malik Muhammad Atif Iqbal |
+| **Sap ID / Roll Number** | 70177628 |
 | **Section** | B |
 | **GitHub Repository** | `https://github.com/gondalfounder/AI101-ML-Assignment-70177628` |
 

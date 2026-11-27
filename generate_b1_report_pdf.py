@@ -136,7 +136,7 @@ story.append(Paragraph("THE UNIVERSITY OF LAHORE • DEPARTMENT OF INTELLIGENT S
 story.append(Spacer(1, 2))
 story.append(Paragraph("<b>Task [B1]: Detecting Fraudulent Job Postings</b>", title_style))
 story.append(Spacer(1, 2))
-story.append(Paragraph("[Student Name] &nbsp;|&nbsp; Roll No: 70177628 &nbsp;|&nbsp; Section: B<br/>Repository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628<br/>Instructor: Dr. Muhammad Awais, AI Architect", meta_style))
+story.append(Paragraph("Malik Muhammad Atif Iqbal &nbsp;|&nbsp; Sap ID: 70177628 &nbsp;|&nbsp; Section: B<br/>Repository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628<br/>Instructor: Dr. Muhammad Awais, AI Architect", meta_style))
 story.append(Spacer(1, 3))
 
 rule_data = [['']]

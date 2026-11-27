@@ -1,5 +1,10 @@
 # AI Use Disclosure Statement
 
+**Student Name:** Malik Muhammad Atif Iqbal  
+**Sap ID:** 70177628  
+**Section:** B  
+**Course:** AI-101 Introduction to Artificial Intelligence, Department of Intelligent Systems, The University of Lahore  
+
 In accordance with Section 7 of the course guidelines for AI-101 (Introduction to Artificial Intelligence), this statement discloses the use of generative AI tools in the preparation of this assignment.
 
 ## Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements

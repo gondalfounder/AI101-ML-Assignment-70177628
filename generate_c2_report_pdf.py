@@ -1,7 +1,7 @@
 """
 Script to generate strict 2-page double-column IEEE format PDF report for Task C2
 Task C2: Abstractive News Summarisation on BBC XSum
-Roll Number: 70177628 | Section: B
+Sap ID: 70177628 | Section: B
 Repository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628
 Instructor: Dr. Muhammad Awais, AI Architect
 """
@@ -101,7 +101,7 @@ class IEEENumberedCanvas(canvas.Canvas):
         self.line(36, 757, 576, 757)
         
         # Footer (Bottom)
-        footer_text = f"Task C2: Abstractive News Summarisation | Roll No. 70177628 | Section B"
+        footer_text = f"Task C2: Abstractive News Summarisation | Sap ID: 70177628 | Section B"
         page_str = f"Page {self._pageNumber} of {total_pages}"
         self.drawString(36, 25, footer_text)
         self.drawRightString(576, 25, page_str)
@@ -171,7 +171,7 @@ def build_pdf_report():
     title_text = "Task C2: Abstractive News Summarisation on BBC XSum"
     story.append(Paragraph(title_text, t_style))
     meta_text = (
-        "<b>Muhammad Ahmad</b> | Roll No. <b>70177628</b> | Section <b>B</b><br/>"
+        "<b>Malik Muhammad Atif Iqbal</b> | Sap ID: <b>70177628</b> | Section <b>B</b><br/>"
         "Repository: <u>https://github.com/gondalfounder/AI101-ML-Assignment-70177628</u><br/>"
         "Instructor: <b>Dr. Muhammad Awais</b>, AI Architect, Department of Intelligent Systems"
     )
@@ -444,10 +444,10 @@ def build_latex_source():
 
 \title{Task C2: Abstractive News Summarisation on BBC XSum}
 
-\author{\IEEEauthorblockN{Muhammad Ahmad}
+\author{\IEEEauthorblockN{Malik Muhammad Atif Iqbal}
 \IEEEauthorblockA{\textit{Department of Intelligent Systems} \\
 \textit{The University of Lahore}\\
-Roll No: 70177628 | Section B \\
+Sap ID: 70177628 | Section B \\
 Repository: \url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628} \\
 Instructor: Dr. Muhammad Awais, AI Architect}
 }
@@ -583,7 +583,7 @@ def build_docx_report():
     t_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     meta_p = doc.add_paragraph()
-    meta_p.add_run("Muhammad Ahmad | Roll No. 70177628 | Section B\n").bold = True
+    meta_p.add_run("Malik Muhammad Atif Iqbal | Sap ID: 70177628 | Section B\n").bold = True
     meta_p.add_run("Repository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628\n")
     meta_p.add_run("Instructor: Dr. Muhammad Awais, AI Architect, Department of Intelligent Systems")
     meta_p.alignment = WD_ALIGN_PARAGRAPH.CENTER

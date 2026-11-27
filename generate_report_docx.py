@@ -39,7 +39,7 @@ run_title.font.bold = True
 
 p_meta = doc.add_paragraph()
 p_meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-run_meta = p_meta.add_run("[Student Name]  |  Roll No: 70177628  |  Section: [Section]\nRepository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628\nInstructor: Dr. Muhammad Awais, AI Architect")
+run_meta = p_meta.add_run("Malik Muhammad Atif Iqbal  |  Sap ID: 70177628  |  Section: B\nRepository: https://github.com/gondalfounder/AI101-ML-Assignment-70177628\nInstructor: Dr. Muhammad Awais, AI Architect")
 run_meta.font.name = "Arial"
 run_meta.font.size = Pt(8.5)
 run_meta.font.color.rgb = RGBColor(0x44, 0x44, 0x44)

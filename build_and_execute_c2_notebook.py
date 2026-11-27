@@ -1,7 +1,7 @@
 """
 Script to build and execute C2_News_Summarisation/C2_notebook.ipynb
 End-to-end reproducible Jupyter Notebook for Task C2: Abstractive News Summarisation on BBC XSum
-Roll Number: 70177628 | Section: B | Student: Muhammad Ahmad
+Sap ID: 70177628 | Section: B | Student: Malik Muhammad Atif Iqbal
 """
 
 import os
@@ -31,7 +31,7 @@ def create_c2_notebook():
 ## Machine Learning Assignment: Training Models on Three Data Modalities
 ### Task C2: Abstractive News Summarisation on BBC XSum
 
-**Student Name:** Muhammad Ahmad  
+**Student Name:** Malik Muhammad Atif Iqbal  
 **Roll Number:** 70177628  
 **Section:** B  
 **Instructor:** Dr. Muhammad Awais, AI Architect, Department of Intelligent Systems, The University of Lahore  

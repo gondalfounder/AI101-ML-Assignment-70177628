@@ -29,7 +29,7 @@ cells.append(nbf.v4.new_markdown_cell("""# Task B1: Detecting Fraudulent Job Pos
 **Course:** AI-101 Introduction to Artificial Intelligence  
 **Department:** Department of Intelligent Systems, The University of Lahore  
 **Modality:** Pool B — Mixed Data (Numerical + Categorical + Free Text)  
-**Student Roll No:** 70177628 | **Section:** B  
+**Student Name:** Malik Muhammad Atif Iqbal  \n**Sap ID:** 70177628 | **Section:** B  
 
 ---
 ### Notebook Outline:
