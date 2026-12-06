@@ -1,0 +1,32 @@
+\documentclass[conference,10pt,twocolumn]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,hyperref,microtype}
+\begin{document}
+\title{Task B2: Predicting Wine Critic Scores from Tasting Notes}
+\author{\IEEEauthorblockN{Malik Muhammad Atif Iqbal}
+\IEEEauthorblockA{\textit{Department of Intelligent Systems, The University of Lahore}\\
+Sap ID: 70177628 | Section: B | Repository: \url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\
+Instructor: Dr. Muhammad Awais, AI Architect}}
+\maketitle
+
+\section{Introduction}
+On the WineEnthusiast dataset ($129,971$ raw reviews), removing $10,016$ duplicates before splitting yielded $119,955$ unique reviews ($95,964 / 11,995 / 11,996$). Combined Ridge Regression ($\alpha=2.0$) achieved test MAE=$1.1611$, RMSE=$1.4825$, and $R^2=0.7707$, outperforming LightGBM ($R^2=0.7404$) and Metadata-Only ($R^2=0.5418$).
+
+\section{Results \& Analysis}
+\begin{table}[htbp]\caption{Held-Out Test Results (N=11,996)}\label{tab:b2}\centering\scriptsize
+\begin{tabular}{lcccc}\toprule
+Model & Val RMSE & Test MAE & Test RMSE & Test $R^2$ \\\midrule
+\textbf{Ridge ($\alpha=2$)} & \textbf{1.4493} & \textbf{1.1611} & \textbf{1.4825} & \textbf{0.7707} \\
+LightGBM & 1.5724 & 1.2304 & 1.5774 & 0.7404 \\
+SGDRegressor & 1.7489 & 1.3829 & 1.7689 & 0.6735 \\
+Mean Baseline & 3.0802 & 2.5378 & 3.0959 & 0.0000 \\\bottomrule
+\end{tabular}\end{table}
+Ablation: Metadata-Only $R^2=0.5418$; Text-Only $R^2=0.7046$; Combined $R^2=0.7707$. Band MAE: 80--84 ($1.459$), 85--89 ($1.020$), 90--94 ($1.239$), 95--100 ($1.961$) due to regression to the mean. Without de-duplication, $1,576$ test reviews leaked into training ($R^2=0.7760$).
+
+\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for pipeline scaffolding and formatting. All runs and metrics were verified locally by the student.
+
+\begin{thebibliography}{00}
+\bibitem{wine} WineEnthusiast Wine Reviews, Kaggle / TidyTuesday, 2017.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
