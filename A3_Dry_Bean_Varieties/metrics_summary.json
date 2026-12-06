@@ -1,0 +1,202 @@
+{
+  "dataset_stats": {
+    "total_samples": 13611,
+    "features": 16,
+    "num_classes": 7,
+    "missing_values": 0,
+    "duplicate_rows": 68,
+    "class_counts": {
+      "DERMASON": 3546,
+      "SIRA": 2636,
+      "SEKER": 2027,
+      "HOROZ": 1928,
+      "CALI": 1630,
+      "BARBUNYA": 1322,
+      "BOMBAY": 522
+    },
+    "train_samples": 9527,
+    "val_samples": 2042,
+    "test_samples": 2042,
+    "high_corr_pairs_gt_090": 21,
+    "pca_2d_explained_var_pct": 81.88984583692087
+  },
+  "test_results": [
+    {
+      "Model": "SVM RBF (Unweighted)",
+      "Search Space": "C in {1,10,30}, g in {scale,0.05,0.1}",
+      "Selected": "C=30.0, g=0.05, cw=None",
+      "Val Macro-F1": 0.9421662381918371,
+      "Test Accuracy": 0.9265426052889324,
+      "Test Macro-F1": 0.9368118711972977,
+      "Test Weighted-F1": 0.9265463352740122
+    },
+    {
+      "Model": "SVM RBF (Balanced)",
+      "Search Space": "C in {1,10,30}, g in {scale,0.05,0.1}",
+      "Selected": "C=30.0, g=0.05, cw=balanced",
+      "Val Macro-F1": 0.9430933126051302,
+      "Test Accuracy": 0.921645445641528,
+      "Test Macro-F1": 0.9337032831762313,
+      "Test Weighted-F1": 0.9218105969751543
+    },
+    {
+      "Model": "Random Forest (Unweighted)",
+      "Search Space": "trees in {150,300}, depth in {None,18}",
+      "Selected": "trees=300, depth=18, cw=None",
+      "Val Macro-F1": 0.9339378342149907,
+      "Test Accuracy": 0.9211557296767875,
+      "Test Macro-F1": 0.9326772421351487,
+      "Test Weighted-F1": 0.9211017585517529
+    },
+    {
+      "Model": "MLP (Neural Net)",
+      "Search Space": "hidden in {(64,32),(128,64)}, alpha in {1e-4,1e-3}",
+      "Selected": "hidden=(64, 32), alpha=0.0001",
+      "Val Macro-F1": 0.9405267639212456,
+      "Test Accuracy": 0.920666013712047,
+      "Test Macro-F1": 0.9318527393239441,
+      "Test Weighted-F1": 0.9205765801933483
+    },
+    {
+      "Model": "Logistic Reg. (Unweighted)",
+      "Search Space": "C in {0.5,2,10,50}",
+      "Selected": "C=50.0, cw=None",
+      "Val Macro-F1": 0.9396971339109604,
+      "Test Accuracy": 0.9191968658178257,
+      "Test Macro-F1": 0.9311170680751386,
+      "Test Weighted-F1": 0.9194563882035572
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "Search Space": "trees in {150,300}, depth in {None,18}",
+      "Selected": "trees=150, depth=None, cw=balanced",
+      "Val Macro-F1": 0.9342522564396768,
+      "Test Accuracy": 0.9162585700293829,
+      "Test Macro-F1": 0.9292671278857171,
+      "Test Weighted-F1": 0.9161960877088815
+    },
+    {
+      "Model": "Logistic Reg. (Balanced)",
+      "Search Space": "C in {0.5,2,10,50}",
+      "Selected": "C=2.0, cw=balanced",
+      "Val Macro-F1": 0.9353629288264514,
+      "Test Accuracy": 0.9123408423114594,
+      "Test Macro-F1": 0.9275329831119837,
+      "Test Weighted-F1": 0.9126331562818263
+    }
+  ],
+  "champion_model": "SVM RBF (Unweighted)",
+  "per_class_metrics": [
+    {
+      "Variety": "BARBUNYA",
+      "Support": 199,
+      "Precision": 0.9323,
+      "Recall": 0.8995,
+      "F1-Score": 0.9156
+    },
+    {
+      "Variety": "BOMBAY",
+      "Support": 78,
+      "Precision": 1.0,
+      "Recall": 1.0,
+      "F1-Score": 1.0
+    },
+    {
+      "Variety": "CALI",
+      "Support": 245,
+      "Precision": 0.9271,
+      "Recall": 0.9347,
+      "F1-Score": 0.9309
+    },
+    {
+      "Variety": "DERMASON",
+      "Support": 532,
+      "Precision": 0.9228,
+      "Recall": 0.9211,
+      "F1-Score": 0.9219
+    },
+    {
+      "Variety": "HOROZ",
+      "Support": 289,
+      "Precision": 0.9556,
+      "Recall": 0.9689,
+      "F1-Score": 0.9622
+    },
+    {
+      "Variety": "SEKER",
+      "Support": 304,
+      "Precision": 0.9536,
+      "Recall": 0.9474,
+      "F1-Score": 0.9505
+    },
+    {
+      "Variety": "SIRA",
+      "Support": 395,
+      "Precision": 0.8722,
+      "Recall": 0.881,
+      "F1-Score": 0.8766
+    }
+  ],
+  "top_confusions": [
+    {
+      "true": "DERMASON",
+      "pred": "SIRA",
+      "count": 38
+    },
+    {
+      "true": "SIRA",
+      "pred": "DERMASON",
+      "count": 33
+    },
+    {
+      "true": "BARBUNYA",
+      "pred": "CALI",
+      "count": 13
+    },
+    {
+      "true": "CALI",
+      "pred": "BARBUNYA",
+      "count": 9
+    },
+    {
+      "true": "SIRA",
+      "pred": "HOROZ",
+      "count": 8
+    },
+    {
+      "true": "SEKER",
+      "pred": "SIRA",
+      "count": 7
+    }
+  ],
+  "pca_study": [
+    {
+      "k_components": 2,
+      "Explained_Var_Pct": 81.88984583692087,
+      "Test_Accuracy": 0.8746327130264446,
+      "Test_Macro_F1": 0.8732154144708529,
+      "Pct_of_Best_Macro_F1": 93.21139508563604
+    },
+    {
+      "k_components": 4,
+      "Explained_Var_Pct": 95.08721270881732,
+      "Test_Accuracy": 0.8952007835455436,
+      "Test_Macro_F1": 0.8984616224977918,
+      "Pct_of_Best_Macro_F1": 95.90630201445973
+    },
+    {
+      "k_components": 8,
+      "Explained_Var_Pct": 99.93124472254844,
+      "Test_Accuracy": 0.9265426052889324,
+      "Test_Macro_F1": 0.9368118711972977,
+      "Pct_of_Best_Macro_F1": 100.0
+    },
+    {
+      "k_components": 16,
+      "Explained_Var_Pct": 100.00000000000003,
+      "Test_Accuracy": 0.9265426052889324,
+      "Test_Macro_F1": 0.9368118711972977,
+      "Pct_of_Best_Macro_F1": 100.0
+    }
+  ]
+}
