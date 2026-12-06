@@ -1,0 +1,203 @@
+{
+  "dataset_stats": {
+    "raw_rows": 129971,
+    "exact_row_dups_removed": 9983,
+    "desc_dups_removed": 33,
+    "total_dups_removed": 10016,
+    "clean_unique_rows": 119955,
+    "missing_price_count": 8388,
+    "missing_price_pct": 6.992622233337502,
+    "points_mean": 88.44229085907216,
+    "points_std": 3.093028899193319,
+    "corr_points_price": 0.41656615517995826,
+    "corr_points_log_price": 0.6170164709630288,
+    "corr_points_desc_words": 0.5218236947447844,
+    "train_samples": 95964,
+    "val_samples": 11995,
+    "test_samples": 11996,
+    "combined_features_dim": 15202
+  },
+  "test_results": [
+    {
+      "Model": "Ridge Regression",
+      "Search Space": "alpha in {2,5,10,20}",
+      "Selected": "alpha=2.0",
+      "Val RMSE": 1.4493142734824456,
+      "Test MAE": 1.1611171187548057,
+      "Test RMSE": 1.4825212402187244,
+      "Test R2": 0.7706900087105939
+    },
+    {
+      "Model": "LightGBM Regressor",
+      "Search Space": "leaves in {31,63}, trees=250",
+      "Selected": "trees=250, leaves=63, lr=0.08",
+      "Val RMSE": 1.572406354573094,
+      "Test MAE": 1.2304475823963834,
+      "Test RMSE": 1.5774429361192486,
+      "Test R2": 0.7403857991693402
+    },
+    {
+      "Model": "SGDRegressor (Linear)",
+      "Search Space": "alpha in {1e-5,1e-4,1e-3}",
+      "Selected": "alpha=1e-05",
+      "Val RMSE": 1.748869498676944,
+      "Test MAE": 1.3829062146404287,
+      "Test RMSE": 1.76890020302538,
+      "Test R2": 0.6735416412715838
+    },
+    {
+      "Model": "Mean Baseline",
+      "Search Space": "Constant mean",
+      "Selected": "mean",
+      "Val RMSE": 3.080162547157167,
+      "Test MAE": 2.537792622689216,
+      "Test RMSE": 3.0959233564176674,
+      "Test R2": -3.5242554139447435e-06
+    }
+  ],
+  "champion_model": "Ridge Regression",
+  "ablation_results": [
+    {
+      "Modality": "Metadata-Only",
+      "Test MAE": 1.663136955707895,
+      "Test RMSE": 2.095534540335358,
+      "Test R2": 0.5418467448190627
+    },
+    {
+      "Modality": "Text-Only",
+      "Test MAE": 1.3225990964485683,
+      "Test RMSE": 1.6827455657339903,
+      "Test R2": 0.7045676568924499
+    },
+    {
+      "Modality": "Combined (Both)",
+      "Test MAE": 1.1611171187548057,
+      "Test RMSE": 1.4825212402187244,
+      "Test R2": 0.7706900087105939
+    }
+  ],
+  "band_mae": [
+    {
+      "Band": "80-84",
+      "Count": 1193,
+      "Mean_Actual": 83.136,
+      "Mean_Pred": 84.303,
+      "MAE": 1.459,
+      "RMSE": 1.832
+    },
+    {
+      "Band": "85-89",
+      "Count": 6242,
+      "Mean_Actual": 87.106,
+      "Mean_Pred": 87.39,
+      "MAE": 1.02,
+      "RMSE": 1.296
+    },
+    {
+      "Band": "90-94",
+      "Count": 4325,
+      "Mean_Actual": 91.42,
+      "Mean_Pred": 90.736,
+      "MAE": 1.239,
+      "RMSE": 1.557
+    },
+    {
+      "Band": "95-100",
+      "Count": 236,
+      "Mean_Actual": 95.657,
+      "Mean_Pred": 94.04,
+      "MAE": 1.961,
+      "RMSE": 2.425
+    }
+  ],
+  "leaky_experiment": {
+    "leaky_mae": 1.137461176345076,
+    "leaky_rmse": 1.455284411054657,
+    "leaky_r2": 0.7760279370652223,
+    "overlap_test_descs_in_train": 1576
+  },
+  "top_positive_words": [
+    {
+      "word": "gorgeous",
+      "coef": 6.733585738093274
+    },
+    {
+      "word": "beautiful",
+      "coef": 6.677468459562684
+    },
+    {
+      "word": "superb",
+      "coef": 6.440036391281634
+    },
+    {
+      "word": "delicious",
+      "coef": 6.189445022825386
+    },
+    {
+      "word": "94",
+      "coef": 5.846938985858489
+    },
+    {
+      "word": "complex",
+      "coef": 5.760482754233092
+    },
+    {
+      "word": "impressive",
+      "coef": 5.037933691251913
+    },
+    {
+      "word": "barrel sample",
+      "coef": 4.892260781095298
+    },
+    {
+      "word": "beautifully",
+      "coef": 4.8698945708327
+    },
+    {
+      "word": "years",
+      "coef": 4.798626124885301
+    }
+  ],
+  "top_negative_words": [
+    {
+      "word": "lacks",
+      "coef": -6.081432943988448
+    },
+    {
+      "word": "odd",
+      "coef": -5.095868811810527
+    },
+    {
+      "word": "thin",
+      "coef": -4.89665097065587
+    },
+    {
+      "word": "sour",
+      "coef": -4.838207267795803
+    },
+    {
+      "word": "strange",
+      "coef": -4.587636427020256
+    },
+    {
+      "word": "volatile",
+      "coef": -4.526397723504385
+    },
+    {
+      "word": "vegetal",
+      "coef": -4.484771359774139
+    },
+    {
+      "word": "bitter",
+      "coef": -4.361933281237206
+    },
+    {
+      "word": "watery",
+      "coef": -4.257783955845038
+    },
+    {
+      "word": "simple",
+      "coef": -4.169756644277902
+    }
+  ]
+}
