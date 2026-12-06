@@ -1,0 +1,35 @@
+\documentclass[conference,10pt,twocolumn]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,hyperref,microtype}
+\begin{document}
+\title{Task B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{\IEEEauthorblockN{Malik Muhammad Atif Iqbal}
+\IEEEauthorblockA{\textit{Department of Intelligent Systems, The University of Lahore}\\
+Sap ID: 70177628 | Section: B | Repository: \url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\
+Instructor: Dr. Muhammad Awais, AI Architect}}
+\maketitle
+
+\section{Introduction}
+Predicting 1--5 star ratings from clothing reviews requires handling class skew and noisy adjacent boundaries. Excluding \texttt{Recommended IND} to prevent target leakage, balanced Logistic Regression reached 0.4966 Macro-F1 (0.4445 ordinal MAE), while 3-class sentiment re-framing achieved 0.6438 Macro-F1 (81.51\% accuracy).
+
+\section{Dataset \& Split}
+23,486 raw reviews; dropped 845 empty reviews leaving 22,641 (15,848 train / 3,396 val / 3,397 test, stratified seed=42). Text: Title + Review Text (12k TF-IDF). Numeric: Age, $\log(1+\text{PosFeedback})$, length. Categorical: Division, Department, Class.
+
+\section{Results \& Ablation}
+\begin{table}[htbp]\caption{5-Class Test Performance (N=3,397)}\label{tab:b3}\centering\scriptsize
+\begin{tabular}{lcccc}\toprule
+Model & Acc & Macro-F1 & Wtd-F1 & Ord. MAE \\\midrule
+\textbf{LogReg (Bal)} & 0.6397 & \textbf{0.4966} & \textbf{0.6491} & 0.4445 \\
+LinearSVC (Bal) & 0.6515 & 0.4789 & 0.6426 & 0.4401 \\
+LightGBM (Bal) & 0.6164 & 0.4672 & 0.6233 & 0.4828 \\
+LogReg (None) & 0.6515 & 0.4338 & 0.6283 & \textbf{0.4360} \\\bottomrule
+\end{tabular}\end{table}
+Ablation (LogReg Bal): Structured-Only 0.1991 Macro-F1; Text-Only 0.4923; Combined 0.4966. 3-Class Re-framing: 0.6438 Macro-F1, 0.8151 Acc. Rating 4 vs. 5 accounts for 541 confusions due to subjective label noise.
+
+\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for pipeline scaffolding and formatting. All experiments and metrics were verified locally by the student.
+
+\begin{thebibliography}{00}
+\bibitem{kaggle} Women's E-Commerce Clothing Reviews, Kaggle, 2018.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
