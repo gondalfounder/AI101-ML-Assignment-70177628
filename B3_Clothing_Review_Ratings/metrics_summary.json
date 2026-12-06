@@ -1,0 +1,197 @@
+{
+  "dataset_stats": {
+    "raw_rows": 23486,
+    "dropped_empty_reviews": 845,
+    "cleaned_rows": 22641,
+    "train_samples": 15848,
+    "val_samples": 3396,
+    "test_samples": 3397,
+    "rating_counts": {
+      "1": 821,
+      "2": 1549,
+      "3": 2823,
+      "4": 4908,
+      "5": 12540
+    },
+    "age_mean": 43.28037630846694,
+    "age_std": 12.326979537692784,
+    "mean_review_len_chars": 326.0099377235988,
+    "train_full_vocab_ngrams": 200036,
+    "tfidf_features": 12000
+  },
+  "test_results_5class": [
+    {
+      "Model": "Logistic Reg. (Balanced)",
+      "Search Space": "C in {0.5, 1.0, 2.0}",
+      "Selected": "C=2.0, cw=balanced",
+      "Val Macro-F1": 0.490265789581219,
+      "Test Accuracy": 0.6396820724168384,
+      "Test Macro-F1": 0.49661957048292465,
+      "Test Weighted-F1": 0.6491158537272222,
+      "Ordinal MAE": 0.44450986164262585
+    },
+    {
+      "Model": "Linear SVM (Balanced)",
+      "Search Space": "C in {0.1, 0.3, 1.0}",
+      "Selected": "C=0.1, cw=balanced",
+      "Val Macro-F1": 0.4879798978500878,
+      "Test Accuracy": 0.6514571680894907,
+      "Test Macro-F1": 0.47887934122472353,
+      "Test Weighted-F1": 0.6425757512515411,
+      "Ordinal MAE": 0.4400942007653812
+    },
+    {
+      "Model": "LightGBM (Balanced)",
+      "Search Space": "trees=200, depth in {6,10}",
+      "Selected": "trees=200, depth=6, cw=balanced",
+      "Val Macro-F1": 0.4590558557727208,
+      "Test Accuracy": 0.61642625846335,
+      "Test Macro-F1": 0.467203112257102,
+      "Test Weighted-F1": 0.6233310097723219,
+      "Ordinal MAE": 0.48277892257874594
+    },
+    {
+      "Model": "Logistic Reg. (Unweighted)",
+      "Search Space": "C in {0.5, 1.0, 2.0}",
+      "Selected": "C=2.0, cw=None",
+      "Val Macro-F1": 0.42553374642229447,
+      "Test Accuracy": 0.6514571680894907,
+      "Test Macro-F1": 0.43378445799124454,
+      "Test Weighted-F1": 0.6283183894883267,
+      "Ordinal MAE": 0.4359729172799529
+    },
+    {
+      "Model": "Linear SVM (Unweighted)",
+      "Search Space": "C in {0.1, 0.3, 1.0}",
+      "Selected": "C=0.3, cw=None",
+      "Val Macro-F1": 0.4368978271488995,
+      "Test Accuracy": 0.6529290550485722,
+      "Test Macro-F1": 0.42705987163646686,
+      "Test Weighted-F1": 0.6240634494365841,
+      "Ordinal MAE": 0.44480423903444216
+    },
+    {
+      "Model": "LightGBM (Unweighted)",
+      "Search Space": "trees=200, depth in {6,10}",
+      "Selected": "trees=200, depth=10, cw=None",
+      "Val Macro-F1": 0.4287468272276624,
+      "Test Accuracy": 0.644097733294083,
+      "Test Macro-F1": 0.4145236535808851,
+      "Test Weighted-F1": 0.6133325799217071,
+      "Ordinal MAE": 0.4630556373270533
+    }
+  ],
+  "champion_model": "Logistic Reg. (Balanced)",
+  "per_class_5class": [
+    {
+      "Rating": 1,
+      "Support": 123,
+      "Precision": 0.3919,
+      "Recall": 0.4715,
+      "F1": 0.428
+    },
+    {
+      "Rating": 2,
+      "Support": 232,
+      "Precision": 0.31,
+      "Recall": 0.3621,
+      "F1": 0.334
+    },
+    {
+      "Rating": 3,
+      "Support": 424,
+      "Precision": 0.4098,
+      "Recall": 0.4552,
+      "F1": 0.4313
+    },
+    {
+      "Rating": 4,
+      "Support": 737,
+      "Precision": 0.4528,
+      "Recall": 0.4817,
+      "F1": 0.4668
+    },
+    {
+      "Rating": 5,
+      "Support": 1881,
+      "Precision": 0.8607,
+      "Recall": 0.7884,
+      "F1": 0.823
+    }
+  ],
+  "ablation_results": [
+    {
+      "Modality": "Structured-Only",
+      "Test Accuracy": 0.27877539005004415,
+      "Test Macro-F1": 0.19911808120795477,
+      "Test Weighted-F1": 0.32038697582148706,
+      "Ordinal MAE": 1.4727700912569914
+    },
+    {
+      "Modality": "Text-Only",
+      "Test Accuracy": 0.6367382984986752,
+      "Test Macro-F1": 0.4923355524929677,
+      "Test Weighted-F1": 0.6462736516406975,
+      "Ordinal MAE": 0.44745363556078893
+    },
+    {
+      "Modality": "Combined (Both)",
+      "Test Accuracy": 0.6396820724168384,
+      "Test Macro-F1": 0.49661957048292465,
+      "Test Weighted-F1": 0.6491158537272222,
+      "Ordinal MAE": 0.44450986164262585
+    }
+  ],
+  "reframed_3class_summary": {
+    "Test Accuracy": 0.8151309979393583,
+    "Test Macro-F1": 0.6438330298494795,
+    "Test Weighted-F1": 0.8273257578210108
+  },
+  "per_class_3class": [
+    {
+      "Class": "Negative (1-2)",
+      "Support": 355,
+      "Precision": 0.5215,
+      "Recall": 0.5803,
+      "F1": 0.5493
+    },
+    {
+      "Class": "Neutral (3)",
+      "Support": 424,
+      "Precision": 0.3989,
+      "Recall": 0.5354,
+      "F1": 0.4572
+    },
+    {
+      "Class": "Positive (4-5)",
+      "Support": 2618,
+      "Precision": 0.9601,
+      "Recall": 0.8923,
+      "F1": 0.925
+    }
+  ],
+  "cm5_4_vs_5": {
+    "true4_pred5": 217,
+    "true5_pred4": 324
+  },
+  "misclassified_examples": [
+    {
+      "true_rating": 4,
+      "pred_rating": 5,
+      "department": "Dresses",
+      "snippet": "I'm over 50 and over 150 lbs and love this dress! The large is perfect for me and is just my style - not too baggy but just shapely enough to where to the office with or without leggings, as the fall approaches. i bought"
+    },
+    {
+      "true_rating": 3,
+      "pred_rating": 2,
+      "department": "Tops",
+      "snippet": "I wanted to love this shirt. I order this shirt because it looked like a shirt you could dress up or down. when i got it the shirt was really wrinkled. therefore, i knew it would have to ironed a lot. it was quite boxy a"
+    },
+    {
+      "true_rating": 2,
+      "pred_rating": 4,
+      "department": "Tops",
+      "snippet": "Too sheer If you are over 25, this top probably is not for you. it is absolutely see-thru. great style and beautiful light fabric, but you can see right thru it."
+    }
+  ]
+}
