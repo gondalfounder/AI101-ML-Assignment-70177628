@@ -1,0 +1,47 @@
+\documentclass[conference,10pt,twocolumn]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,hyperref,microtype}
+\begin{document}
+\title{Task A3: Dry Bean Variety Recognition from Shape Features}
+\author{\IEEEauthorblockN{Malik Muhammad Atif Iqbal}
+\IEEEauthorblockA{\textit{Department of Intelligent Systems, The University of Lahore}\\
+Sap ID: 70177628 | Section: B | Repository: \url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\
+Instructor: Dr. Muhammad Awais, AI Architect}}
+\maketitle
+
+\section{Introduction}
+Automated dry bean sorting requires classifying 7 cultivars from 16 geometric shape features. On the UCI Dry Bean dataset ($N=13,611$), unweighted SVM (RBF, $C=30$, $\gamma=0.05$) achieved a test Macro-F1 of \textbf{0.9368} (92.65\% accuracy), and $k=8$ PCA components preserved 100.0\% of full-feature Macro-F1.
+
+\section{Problem Statement}
+Given $\mathbf{x} \in \mathbb{R}^{16}$, predict bean class $y \in \{1,\dots,7\}$ under $6.8:1$ class imbalance (Dermason 3,546 vs. Bombay 522). Primary metric: Macro-F1.
+
+\section{Dataset Used & Statistics}
+UCI Dry Bean (ID 602, Koklu \& Ozkan~\cite{koklu2020}): 13,611 samples, 16 features, 0 missing values, 21 feature pairs with $|r|>0.90$. Stratified 70/15/15 split (9,527 / 2,042 / 2,042, seed=42).
+
+\section{Methodology}
+Multinomial Logistic Regression, SVM (RBF), Random Forest (each with \texttt{None} and \texttt{'balanced'} weights), and MLP were tuned on validation Macro-F1 inside StandardScaler Pipelines.
+
+\section{Results and Analysis}
+\begin{table}[htbp]\caption{Test-Set Results (N=2,042)}\label{tab:a3}\centering\scriptsize
+\begin{tabular}{lcccc}\toprule
+Model & Val MF1 & Test Acc & Macro-F1 & Wtd-F1 \\\midrule
+\textbf{SVM RBF (None)} & 0.9422 & \textbf{0.9265} & \textbf{0.9368} & \textbf{0.9265} \\
+SVM RBF (Bal) & 0.9431 & 0.9216 & 0.9337 & 0.9218 \\
+RF (None) & 0.9339 & 0.9212 & 0.9327 & 0.9211 \\
+MLP (NN) & 0.9405 & 0.9207 & 0.9319 & 0.9206 \\
+LogReg (None) & 0.9397 & 0.9192 & 0.9311 & 0.9195 \\
+RF (Bal) & 0.9343 & 0.9163 & 0.9293 & 0.9162 \\
+LogReg (Bal) & 0.9354 & 0.9123 & 0.9275 & 0.9126 \\\bottomrule
+\end{tabular}\end{table}
+DERMASON and SIRA account for 71 misclassifications (38 and 33) due to shape overlap, whereas BOMBAY reaches 1.0000 F1. Balanced weighting lowers Macro-F1 slightly across all models. PCA shows $k=8$ (99.93\% variance) achieves 0.9368 Macro-F1 (100\% of full model).
+
+\section{Conclusion}
+Unweighted SVM (RBF) delivers 0.9368 Macro-F1, and 8 PCA components retain full predictive performance.
+
+\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for pipeline scaffolding, visualization code, and LaTeX formatting. All runs and metrics were verified locally by the student.
+
+\begin{thebibliography}{00}
+\bibitem{koklu2020} M. Koklu and I. A. Ozkan, ``Multiclass classification of dry beans,'' \textit{Comput. Electron. Agric.}, vol. 174, 105507, 2020.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn,'' \textit{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
