@@ -1,0 +1,174 @@
+{
+  "hardware": {
+    "device": "cpu",
+    "m1_train_time_sec": 1227.9843142032623,
+    "m2_eval_time_sec": 856.8584718704224
+  },
+  "dataset_stats": {
+    "train_filter_funnel": {
+      "raw": 753913,
+      "non_empty": 753913,
+      "deduplicated": 724408,
+      "ratio_le_3": 719690,
+      "len_le_30": 432566,
+      "has_urdu_script": 431215
+    },
+    "train_subsample": 50000,
+    "val_size": 2000,
+    "test_size": 2000,
+    "en_mean_len": 13.86108,
+    "en_median_len": 13.0,
+    "ur_mean_len": 16.03544,
+    "ur_median_len": 15.0,
+    "en_word_vocab": 31815,
+    "ur_word_vocab": 19542,
+    "en_word_oov_pct": 5.956889829564442,
+    "ur_word_oov_pct": 4.737560433967938,
+    "spm_vocab_size": 8000,
+    "en_bpe_oov_pct": 0.3909192710984425,
+    "ur_bpe_oov_pct": 1.2642543222783682
+  },
+  "training_history": {
+    "epochs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "train_loss": [
+      6.0685146171219495,
+      5.349123830697974,
+      4.773489920460448,
+      4.257815994778458
+    ],
+    "val_loss": [
+      6.156031676701137,
+      5.5950444766453336,
+      5.106313705444336,
+      4.865653446742466
+    ],
+    "best_val_loss": 4.865653446742466
+  },
+  "model_comparison": [
+    {
+      "Model": "Model 1: BiGRU + Luong (Greedy)",
+      "Params": "3,492,160",
+      "sacreBLEU": 1.3856641396863154,
+      "chrF": 12.91564020293131
+    },
+    {
+      "Model": "Model 1: BiGRU + Luong (Beam k=4)",
+      "Params": "3,492,160",
+      "sacreBLEU": 1.2475622029958087,
+      "chrF": 11.256700579159563
+    },
+    {
+      "Model": "Model 2: MarianMT (opus-mt-en-ur)",
+      "Params": "76,419,584",
+      "sacreBLEU": 26.582469140088083,
+      "chrF": 44.090485631777895
+    }
+  ],
+  "bleu_by_length_bucket": [
+    {
+      "Bucket": "1-5",
+      "Count": 446,
+      "M1_Greedy_BLEU": 0.11183401059014537,
+      "M1_Beam4_BLEU": 2.131904656328844,
+      "M2_Marian_BLEU": 30.508543849632904
+    },
+    {
+      "Bucket": "6-10",
+      "Count": 457,
+      "M1_Greedy_BLEU": 0.5389832763804075,
+      "M1_Beam4_BLEU": 1.0083845790005856,
+      "M2_Marian_BLEU": 24.52677162723604
+    },
+    {
+      "Bucket": "11-15",
+      "Count": 263,
+      "M1_Greedy_BLEU": 1.3192920026899644,
+      "M1_Beam4_BLEU": 2.0514214840792717,
+      "M2_Marian_BLEU": 27.21501357610771
+    },
+    {
+      "Bucket": "16+",
+      "Count": 834,
+      "M1_Greedy_BLEU": 1.4849320751263357,
+      "M1_Beam4_BLEU": 1.1046139478924835,
+      "M2_Marian_BLEU": 26.322273236002967
+    }
+  ],
+  "examples_10": [
+    {
+      "id": 0,
+      "source": "My 50 hours of community service meant cleaning a city I didn't care about.",
+      "reference": "کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے",
+      "model1_beam4": "اے میرے رب! میں نے اس میں سے ڈر سنانے والا ہوں",
+      "model2_marian": "کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی."
+    },
+    {
+      "id": 1,
+      "source": "UM, HE'S MY MOM'S BOYFRIEND.",
+      "reference": "UM، وہ میری ماں اور پریمی کے.",
+      "model1_beam4": " ⁇ M ⁇ .",
+      "model2_marian": "Sangmin، وہ میری ماں کے دوست ہے."
+    },
+    {
+      "id": 3,
+      "source": "Family lives in Kuwait. We've been listening in on their calls.",
+      "reference": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے",
+      "model1_beam4": "تو ہم نے ان کے پاس ایک دوسرے کو ہلاک کر دیا",
+      "model2_marian": "ہم نے ان کی بات سنی ہے."
+    },
+    {
+      "id": 9,
+      "source": "WHEN THE SKY is split asunder,",
+      "reference": "جب آسمان شگافتہ ہوجائے گا",
+      "model1_beam4": " ⁇ .",
+      "model2_marian": "جب آسمان پھٹ جائے گا"
+    },
+    {
+      "id": 14,
+      "source": "His heart did not lie of what he saw.",
+      "reference": "(اُن کے) دل نے اُس کے خلاف نہیں جانا جو (اُن کی) آنکھوں نے دیکھا،",
+      "model1_beam4": "اور نہ ان کے پاس کوئی دوست نہیں",
+      "model2_marian": "دل نے جھوٹ نہیں کہا جسے (پیغمبر نے) دیکھا"
+    },
+    {
+      "id": 16,
+      "source": "Blogger Mehreen Kasana wrote on her blog:",
+      "reference": "بلاگر مہرین کسانہ نے اپنے بلاگ پر لکھا:",
+      "model1_beam4": "-  ⁇  ⁇ .",
+      "model2_marian": "وزیرِاعظم الوہ نے اپنے بلاگ پر لکھا:"
+    },
+    {
+      "id": 17,
+      "source": "I'm really, really scared, dad!",
+      "reference": "میں واقعی ہوں، واقعی ڈر، والد صاحب!",
+      "model1_beam4": "میں اس کے ساتھ آسانی ہے.",
+      "model2_marian": "میں واقعی ہوں، واقعی ڈر، والد صاحب!"
+    },
+    {
+      "id": 18,
+      "source": "-what kid... when they shot me, I'd forgotten my amulet.",
+      "reference": "جب مجھے گولی لگی تھی ، میں تعویذ گھر بھول گیا تھا",
+      "model1_beam4": "پھر میں نے کہا کہ میں نے میرے پاس نہ ہوا",
+      "model2_marian": "جب مجھے گولی لگی تو میں نے اپنے ساتھی کو بھول گیا تھا"
+    },
+    {
+      "id": 20,
+      "source": "WHAT YOU AND YOUR DAD HAVE.",
+      "reference": "مجھے احترام تم جاننا چاہتے ہو.",
+      "model1_beam4": "ٹھیک ہے.",
+      "model2_marian": "تم اور تمہارے والد نے کیا ہے."
+    },
+    {
+      "id": 23,
+      "source": "Unless by Our benevolence, to reap advantage for a time.",
+      "reference": "لیکن ہم اپنی طرف سے رحمت کرتے ہیں اور ایک مدت تک کے لئے انہیں فائدے دے رہے ہیں",
+      "model1_beam4": "پھر ہم نے اس کے بعد اس کے بعد اس کی طرف سے پیدا کیا ہے",
+      "model2_marian": "مگر یہ کہ خود ہماری رحمت شامل حال ہوجائے اور ہم ایک مدّت تک آرام کرنے دیں"
+    }
+  ]
+}
