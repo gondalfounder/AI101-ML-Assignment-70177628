@@ -1,0 +1,266 @@
+{
+  "dataset_stats": {
+    "total_samples": 1030,
+    "raw_features": 8,
+    "engineered_features": 10,
+    "missing_values": 0,
+    "duplicate_rows": 25,
+    "target_min": 2.33,
+    "target_max": 82.6,
+    "target_mean": 35.817961165048544,
+    "target_std": 16.705741961912512,
+    "train_samples": 824,
+    "test_samples": 206,
+    "age_skewness": 3.2691774006345913,
+    "corr_strength_wc_ratio": -0.5006920163176748,
+    "corr_strength_log_age": 0.5521803859561094,
+    "corr_strength_cement": 0.4978319193241552
+  },
+  "raw_feature_results": [
+    {
+      "Feature Set": "Raw (8 features)",
+      "Model": "Linear Regression",
+      "Best Params": "Default",
+      "CV RMSE Mean": 10.62706221276211,
+      "CV RMSE Std": 0.4772427267921038,
+      "CV RMSE": "10.627 +/- 0.477",
+      "Test RMSE": 9.796475901624358,
+      "Test MAE": 7.7455592439214325,
+      "Test R2": 0.627553179231485
+    },
+    {
+      "Feature Set": "Raw (8 features)",
+      "Model": "Polynomial + Ridge",
+      "Best Params": "{'alpha': 1.0, 'deg_degree': 3}",
+      "CV RMSE Mean": 6.222064414846874,
+      "CV RMSE Std": 0.5144576972468199,
+      "CV RMSE": "6.222 +/- 0.514",
+      "Test RMSE": 7.093473525894831,
+      "Test MAE": 4.929739305623001,
+      "Test R2": 0.8047268972761186
+    },
+    {
+      "Feature Set": "Raw (8 features)",
+      "Model": "Random Forest",
+      "Best Params": "{'max_depth': 18, 'min_samples_leaf': 1, 'n_estimators': 250}",
+      "CV RMSE Mean": 5.297915505264672,
+      "CV RMSE Std": 0.4151841116649192,
+      "CV RMSE": "5.298 +/- 0.415",
+      "Test RMSE": 5.535003209381066,
+      "Test MAE": 3.7831685241993243,
+      "Test R2": 0.8811059074444321
+    },
+    {
+      "Feature Set": "Raw (8 features)",
+      "Model": "Gradient Boosting",
+      "Best Params": "{'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 300}",
+      "CV RMSE Mean": 4.826940560199209,
+      "CV RMSE Std": 0.5304159649834217,
+      "CV RMSE": "4.827 +/- 0.530",
+      "Test RMSE": 4.43527530880167,
+      "Test MAE": 2.9099777168697845,
+      "Test R2": 0.923657621248988
+    },
+    {
+      "Feature Set": "Raw (8 features)",
+      "Model": "MLP (Neural Net)",
+      "Best Params": "{'alpha': 0.01, 'hidden_layer_sizes': (128, 64)}",
+      "CV RMSE Mean": 5.393759128217112,
+      "CV RMSE Std": 0.7088508351395858,
+      "CV RMSE": "5.394 +/- 0.709",
+      "Test RMSE": 5.896798650098536,
+      "Test MAE": 4.238766122309157,
+      "Test R2": 0.8650548998359878
+    }
+  ],
+  "engineered_feature_results": [
+    {
+      "Feature Set": "Engineered (+W/C, log Age)",
+      "Model": "Linear Regression",
+      "Best Params": "Default",
+      "CV RMSE Mean": 7.059577965092134,
+      "CV RMSE Std": 0.5274582444839397,
+      "CV RMSE": "7.060 +/- 0.527",
+      "Test RMSE": 6.562270952209026,
+      "Test MAE": 5.294918571878292,
+      "Test R2": 0.832878302276125
+    },
+    {
+      "Feature Set": "Engineered (+W/C, log Age)",
+      "Model": "Polynomial + Ridge",
+      "Best Params": "{'alpha': 10.0, 'deg_degree': 3}",
+      "CV RMSE Mean": 4.861636004315744,
+      "CV RMSE Std": 0.5183608984135172,
+      "CV RMSE": "4.862 +/- 0.518",
+      "Test RMSE": 5.77617757716683,
+      "Test MAE": 4.074501198612351,
+      "Test R2": 0.8705191341062676
+    },
+    {
+      "Feature Set": "Engineered (+W/C, log Age)",
+      "Model": "Random Forest",
+      "Best Params": "{'max_depth': 18, 'min_samples_leaf': 1, 'n_estimators': 250}",
+      "CV RMSE Mean": 5.286435114916422,
+      "CV RMSE Std": 0.3017621712149723,
+      "CV RMSE": "5.286 +/- 0.302",
+      "Test RMSE": 5.39305599093609,
+      "Test MAE": 3.7089571747885364,
+      "Test R2": 0.8871258791237714
+    },
+    {
+      "Feature Set": "Engineered (+W/C, log Age)",
+      "Model": "Gradient Boosting",
+      "Best Params": "{'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 300}",
+      "CV RMSE Mean": 4.776108626260807,
+      "CV RMSE Std": 0.3808639425971738,
+      "CV RMSE": "4.776 +/- 0.381",
+      "Test RMSE": 4.250759417274434,
+      "Test MAE": 2.818110859113048,
+      "Test R2": 0.929877470511293
+    },
+    {
+      "Feature Set": "Engineered (+W/C, log Age)",
+      "Model": "MLP (Neural Net)",
+      "Best Params": "{'alpha': 0.0001, 'hidden_layer_sizes': (128, 64)}",
+      "CV RMSE Mean": 4.840894523312512,
+      "CV RMSE Std": 0.4478949808859781,
+      "CV RMSE": "4.841 +/- 0.448",
+      "Test RMSE": 5.527720595486833,
+      "Test MAE": 3.7311445201204667,
+      "Test R2": 0.8814185685632664
+    }
+  ],
+  "ablation_comparison": [
+    {
+      "Model": "Linear Regression",
+      "Test RMSE (Raw)": 9.796475901624358,
+      "Test MAE (Raw)": 7.7455592439214325,
+      "Test R2 (Raw)": 0.627553179231485,
+      "Test RMSE (Eng)": 6.562270952209026,
+      "Test MAE (Eng)": 5.294918571878292,
+      "Test R2 (Eng)": 0.832878302276125,
+      "RMSE Change": -3.234204949415332,
+      "R2 Change": 0.20532512304464
+    },
+    {
+      "Model": "Polynomial + Ridge",
+      "Test RMSE (Raw)": 7.093473525894831,
+      "Test MAE (Raw)": 4.929739305623001,
+      "Test R2 (Raw)": 0.8047268972761186,
+      "Test RMSE (Eng)": 5.77617757716683,
+      "Test MAE (Eng)": 4.074501198612351,
+      "Test R2 (Eng)": 0.8705191341062676,
+      "RMSE Change": -1.3172959487280016,
+      "R2 Change": 0.06579223683014901
+    },
+    {
+      "Model": "Random Forest",
+      "Test RMSE (Raw)": 5.535003209381066,
+      "Test MAE (Raw)": 3.7831685241993243,
+      "Test R2 (Raw)": 0.8811059074444321,
+      "Test RMSE (Eng)": 5.39305599093609,
+      "Test MAE (Eng)": 3.7089571747885364,
+      "Test R2 (Eng)": 0.8871258791237714,
+      "RMSE Change": -0.14194721844497593,
+      "R2 Change": 0.00601997167933932
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Test RMSE (Raw)": 4.43527530880167,
+      "Test MAE (Raw)": 2.9099777168697845,
+      "Test R2 (Raw)": 0.923657621248988,
+      "Test RMSE (Eng)": 4.250759417274434,
+      "Test MAE (Eng)": 2.818110859113048,
+      "Test R2 (Eng)": 0.929877470511293,
+      "RMSE Change": -0.18451589152723624,
+      "R2 Change": 0.0062198492623050106
+    },
+    {
+      "Model": "MLP (Neural Net)",
+      "Test RMSE (Raw)": 5.896798650098536,
+      "Test MAE (Raw)": 4.238766122309157,
+      "Test R2 (Raw)": 0.8650548998359878,
+      "Test RMSE (Eng)": 5.527720595486833,
+      "Test MAE (Eng)": 3.7311445201204667,
+      "Test R2 (Eng)": 0.8814185685632664,
+      "RMSE Change": -0.3690780546117036,
+      "R2 Change": 0.01636366872727857
+    }
+  ],
+  "champion_model": "Gradient Boosting",
+  "age_error_breakdown": [
+    {
+      "Age_Group": "Very Young (1-7d)",
+      "Count": 56,
+      "MAE": 2.755,
+      "RMSE": 3.927,
+      "Max_Error": 13.252
+    },
+    {
+      "Age_Group": "Standard (8-28d)",
+      "Count": 91,
+      "MAE": 3.256,
+      "RMSE": 5.072,
+      "Max_Error": 19.912
+    },
+    {
+      "Age_Group": "Mature (>28d)",
+      "Count": 59,
+      "MAE": 2.202,
+      "RMSE": 2.964,
+      "Max_Error": 10.132
+    }
+  ],
+  "permutation_importance": [
+    {
+      "Feature": "Water_Cement_Ratio",
+      "Importance_RMSE_Drop": 8.691336528053979,
+      "Std": 0.624326384544571
+    },
+    {
+      "Feature": "Age",
+      "Importance_RMSE_Drop": 5.444623905871667,
+      "Std": 0.28573031141910515
+    },
+    {
+      "Feature": "Blast Furnace Slag",
+      "Importance_RMSE_Drop": 4.0117247028159175,
+      "Std": 0.39889392637786897
+    },
+    {
+      "Feature": "Log_Age",
+      "Importance_RMSE_Drop": 3.451788954401595,
+      "Std": 0.2549933909658025
+    },
+    {
+      "Feature": "Water",
+      "Importance_RMSE_Drop": 1.9629846947577771,
+      "Std": 0.15906377601431376
+    },
+    {
+      "Feature": "Fine Aggregate",
+      "Importance_RMSE_Drop": 1.2184622195725805,
+      "Std": 0.2410749175095872
+    },
+    {
+      "Feature": "Superplasticizer",
+      "Importance_RMSE_Drop": 1.1858153278801655,
+      "Std": 0.12254358206307545
+    },
+    {
+      "Feature": "Cement",
+      "Importance_RMSE_Drop": 0.7552873045957631,
+      "Std": 0.1564268617728377
+    },
+    {
+      "Feature": "Coarse Aggregate",
+      "Importance_RMSE_Drop": 0.7216556049108677,
+      "Std": 0.09263490191415899
+    },
+    {
+      "Feature": "Fly Ash",
+      "Importance_RMSE_Drop": 0.2507362044837056,
+      "Std": 0.06725786071804053
+    }
+  ]
+}
