@@ -1,13 +1,38 @@
 # Environment requirements for AI-101 ML Assignment
-# Python 3.11+ / 3.13
+# Python 3.11+ / 3.12+
 
+# Core Data Science & Visualization (Tasks A1-A3, B1-B3, C1-C3)
 numpy>=1.24.0
 pandas>=2.0.0
 scipy>=1.10.0
 scikit-learn>=1.3.0
 matplotlib>=3.7.0
 seaborn>=0.12.0
+ucimlrepo>=0.0.7
+
+# Jupyter & Reporting Utilities
 jupyter>=1.0.0
 ipykernel>=6.25.0
 nbformat>=5.9.0
 python-docx>=1.0.0
+reportlab>=4.0.0
+pypdf>=4.0.0
+
+# Pool B (Mixed Modality)
+lightgbm>=4.0.0
+
+# Pool C (Seq2Seq / NLP / Vision)
+torch>=2.1.0
+torchvision>=0.16.0
+pillow>=10.0.0
+transformers>=4.36.0
+datasets>=2.16.0
+evaluate>=0.4.1
+rouge-score>=0.1.2
+sacrebleu>=2.4.0
+sacremoses>=0.1.0
+nltk>=3.8.1
+sentencepiece>=0.1.99
+accelerate>=0.26.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.6.0

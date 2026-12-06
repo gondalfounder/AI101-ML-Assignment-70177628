@@ -11,7 +11,16 @@ __pycache__/
 *.csv
 data/*.csv
 **/data/*.csv
+**/data/*.txt
+**/data/*.html
+**/data/*.model
+**/data/*.vocab
 data/*.zip
+*.jpg
+*.jpeg
+*.png.bak
+Flicker8k_Dataset/
+Flickr8k_Dataset/
 *.pt
 *.bin
 *.h5
