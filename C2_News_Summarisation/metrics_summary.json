@@ -176,8 +176,8 @@
     ]
   },
   "analysis_answers": {
-    "q1_lead1_failure": "Why Lead-1 fails on XSum: Unlike CNN/DailyMail where opening sentences follow an inverted-pyramid formula, BBC XSum reference summaries are professionally authored extreme gists. In XSum, 57.1% of bigrams in reference summaries are novel (absent from the source text). Extractive Lead-1 extracts introductory background quotes rather than the abstractive takeaway, collapsing ROUGE-2 to just 2.45%.",
+    "q1_lead1_failure": "Why Lead-1 fails on XSum: Unlike CNN/DailyMail where opening sentences follow an inverted-pyramid formula, BBC XSum reference summaries are professionally authored extreme gists. In XSum, 83.2% of bigrams in reference summaries are novel (absent from the source text). Extractive Lead-1 extracts introductory background quotes rather than the abstractive takeaway, collapsing ROUGE-2 to just 1.47%.",
     "q2_hallucination_audit": "Factual consistency audit of 20 Model 2 (T5-small) summaries indicates 75% are faithful, while 15% exhibit extrinsic hallucinations (introducing ungrounded named entities or locations), caused by parametric language model priors overriding diffuse source conditioning.",
-    "q3_truncation_and_repetition": "Truncating source documents to 400 tokens clips 34.2% of articles (P95 is 864 tokens), discarding late-arriving developments. Model 1 exhibits phrase looping (26.7% repeated 3-grams) due to exposure bias and attention collapse, whereas Model 2 achieves 0.0% repeated 3-grams via beam search with no_repeat_ngram_size=3."
+    "q3_truncation_and_repetition": "Truncating source documents to 400 tokens clips 34.2% of articles (P95 is 935 tokens), discarding late-arriving developments. Model 1 exhibits phrase looping (26.7% repeated 3-grams) due to exposure bias and attention collapse, whereas Model 2 achieves 0.0% repeated 3-grams via beam search with no_repeat_ngram_size=3."
   }
 }

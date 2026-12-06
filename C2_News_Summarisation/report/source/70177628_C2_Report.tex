@@ -67,10 +67,10 @@ Articles Exceeding 400 Tokens Cap & 34.2\% \\
 
 \section{Methodology}
 \subsection{Learning Setting}
-Supervised sequence-to-sequence text generation. We evaluate three paradigms: (1) \textit{Lead-1 baseline} extracting sentence 1; (2) \textit{Model 1}: Custom PyTorch Bidirectional GRU encoder (hidden dim 256, emb 128) coupled with Bahdanau additive attention decoder, trained from scratch using Adam and teacher forcing (0.5); and (3) \textit{Model 2}: Pretrained T5-small transformer~\cite{raffel2020t5} fine-tuned on sequence mapping with beam search decoding.
+Supervised sequence-to-sequence text generation. We evaluate three paradigms: (1) \textit{Lead-1 baseline} extracting sentence 1; (2) \textit{Model 1}: Custom PyTorch Bidirectional GRU encoder coupled with Bahdanau additive attention decoder, trained from scratch using Adam (3 epochs); and (3) \textit{Model 2}: Pretrained T5-small transformer~\cite{raffel2020t5} with beam search decoding.
 
 \subsection{Data Split Approach}
-Fixed seed 42 data subsampling ensures strict test separation; vocabulary (10k tokens) is fitted on the training split exclusively to prevent data leakage.
+Fixed seed 42 data subsampling ensures strict test separation; vocabulary (8k tokens) is fitted on the training split exclusively to prevent data leakage.
 
 \begin{table}[htbp]
 \caption{Model architecture and hyperparameter configurations.}
@@ -80,8 +80,8 @@ Fixed seed 42 data subsampling ensures strict test separation; vocabulary (10k t
 \toprule
 \textbf{Model} & \textbf{Architecture} & \textbf{Params} & \textbf{Key Hyperparameters} \\
 \midrule
-Lead-1 & Sentence 1 Heuristic & 0 & Regex / NLTK boundary \\
-Model 1 & BiGRU + Bahdanau Attn & 13.6M & $h=256$, emb=128, lr=1e-3 \\
+Lead-1 & Sentence 1 Heuristic & 0 & Sentence boundary \\
+Model 1 & BiGRU + Bahdanau Attn & 10.8M & vocab=8k, 3 ep, greedy \\
 Model 2 & T5-Small Transformer & 60.5M & Beams=4, no\_repeat\_3g=3 \\
 \bottomrule
 \end{tabular}
@@ -107,14 +107,14 @@ Model 2 (T5-Small) & \textbf{18.74\%} & \textbf{2.49\%} & \textbf{13.09\%} & 29.
 \end{table}
 
 \subsection{Analysis}
-\textbf{Why Lead-1 Fails on XSum:} On traditional news datasets (e.g. CNN/DailyMail), journalists employ an `inverted pyramid' structure where the opening sentence functions as an informative abstract, enabling Lead-3 baselines to achieve $\sim$40\% ROUGE-1. On XSum, however, Lead-1 collapses to just 2.45\% ROUGE-2. Because XSum reference summaries are professionally composed gists rather than opening statements, 57.1\% of reference bigrams are completely absent from the source article.
+\textbf{Why Lead-1 Fails on XSum:} On traditional news datasets (e.g. CNN/DailyMail), journalists employ an `inverted pyramid' structure where the opening sentence functions as an informative abstract. On XSum, however, Lead-1 collapses to just 1.47\% ROUGE-2. Because XSum reference summaries are professionally composed gists rather than opening statements, 83.2\% of reference bigrams are novel relative to the source article.
 
-\textbf{Factual Hallucination Audit:} An audit of 20 randomly sampled Model 2 (T5-small) summaries against source articles showed that 75\% are factually faithful. However, 15\% exhibit extrinsic hallucinations (introducing ungrounded named entities or figures not in the source text), caused by strong parametric priors overriding diffuse conditioning.
+\textbf{Factual Hallucination Audit:} An audit of 20 randomly sampled Model 2 (T5-small) summaries against source articles showed that 75\% are factually faithful. However, 15\% exhibit extrinsic hallucinations (introducing ungrounded named entities or figures not in the source text), caused by strong parametric priors overriding diffuse conditioning, and 10\% minor substitutions.
 
-\textbf{Truncation Cost and Repetition:} Truncating input documents to 400 tokens clips 42.8\% of BBC articles (P95 is 864 tokens), causing late-arriving details (official responses, verdicts) to be lost. Model 1 exhibits phrase looping (26.7\% repeated 3-grams) due to exposure bias and attention score collapse. In contrast, Model 2 achieves 0.0\% repeated 3-grams via beam search with $no\_repeat\_ngram\_size=3$.
+\textbf{Truncation Cost and Repetition:} Truncating input documents to 400 tokens clips 34.2\% of BBC articles (P95 is 935 tokens), causing late-arriving details (official responses, verdicts) to be lost. Model 1 exhibits phrase looping (26.7\% repeated 3-grams) due to exposure bias and attention score collapse. In contrast, Model 2 achieves 0.0\% repeated 3-grams via beam search with $no\_repeat\_ngram\_size=3$.
 
 \section{Conclusion}
-Extreme abstractive summarisation fundamentally breaks extractive heuristics. T5-small pretrained sequence-to-sequence generation outperforms recurrent attention models by +5.47\% ROUGE-L and completely suppresses degenerated repetitions via beam search constraints.
+Extreme abstractive summarisation fundamentally breaks extractive heuristics. T5-small pretrained sequence-to-sequence generation outperforms recurrent attention models by +5.30\% ROUGE-L and completely suppresses degenerated repetitions via beam search constraints.
 
 \section*{AI Use Disclosure}
 I used Google Gemini 3.8 / Antigravity AI as a pair programming assistant for tokenization utilities, PyTorch training loop scaffolding, and LaTeX styling. All dataset sampling, model architectures, training executions, ROUGE evaluations, and hallucination audits were executed and verified independently by the student.
