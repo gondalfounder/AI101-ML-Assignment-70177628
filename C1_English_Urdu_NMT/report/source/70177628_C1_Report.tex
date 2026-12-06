@@ -1,0 +1,31 @@
+\documentclass[conference,10pt,twocolumn]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,hyperref,microtype}
+\begin{document}
+\title{Task C1: English-to-Urdu Neural Machine Translation}
+\author{\IEEEauthorblockN{Malik Muhammad Atif Iqbal}
+\IEEEauthorblockA{\textit{Department of Intelligent Systems, The University of Lahore}\\
+Sap ID: 70177628 | Section: B | Repository: \url{https://github.com/gondalfounder/AI101-ML-Assignment-70177628}\\
+Instructor: Dr. Muhammad Awais, AI Architect}}
+\maketitle
+
+\section{Introduction \& Dataset}
+OPUS-100 (\texttt{en-ur}) raw 753,913 training pairs were filtered to 431,215 clean pairs and subsampled to 50,000 (seed=42), alongside 2,000 val and 2,000 test pairs. SentencePiece BPE (8,000 vocab) reduced test OOV from 5.96\%/4.74\% (word) to 0.39\%/1.26\%.
+
+\section{Results}
+\begin{table}[htbp]\caption{Test Results on 2,000 Pairs}\label{tab:c1}\centering\scriptsize
+\begin{tabular}{lccc}\toprule
+Model & Params & sacreBLEU & chrF \\\midrule
+M1: BiGRU + Luong (Greedy) & 3.49M & 1.39 & 12.92 \\
+M1: BiGRU + Luong (Beam k=4) & 3.49M & 1.25 & 11.26 \\
+\textbf{M2: MarianMT (opus-mt-en-ur)} & 76.4M & \textbf{26.58} & \textbf{44.09} \\\bottomrule
+\end{tabular}\end{table}
+Beam search improved M1 across 1--15 token sentences (0.11$\to$2.13 on 1--5 tokens), while pretrained MarianMT outperformed M1 by +25.20 BLEU (with potential OPUS overlap). Ten Urdu examples are embedded via \texttt{fig4\_urdu\_examples\_table.png}.
+
+\section*{AI Use Disclosure}
+I used Google Antigravity / Gemini for pipeline scaffolding and formatting. All runs and metrics were verified locally by the student.
+
+\begin{thebibliography}{00}
+\bibitem{opus} B. Zhang et al., ``Improving massively multilingual NMT,'' \textit{ACL}, 2020.
+\bibitem{marian} J. Tiedemann and S. Thottingal, ``OPUS-MT,'' \textit{EAMT}, 2020.
+\end{thebibliography}
+\end{document}
