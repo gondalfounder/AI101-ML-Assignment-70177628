@@ -1,0 +1,195 @@
+{
+  "hardware": {
+    "device": "cpu",
+    "m1_train_sec": 519.6014773845673,
+    "m2_train_sec": 483.72847270965576
+  },
+  "dataset_stats": {
+    "train_images": 6000,
+    "val_images": 1000,
+    "test_images": 1000,
+    "train_captions": 30000,
+    "caption_len_mean": 10.7852,
+    "caption_len_std": 3.7469713494145287,
+    "caption_len_median": 10.0,
+    "caption_len_p95": 18.0,
+    "vocab_before_minfreq": 7622,
+    "vocab_after_minfreq5": 2535,
+    "top5_words": [
+      [
+        "a",
+        46781
+      ],
+      [
+        "in",
+        14085
+      ],
+      [
+        "the",
+        13509
+      ],
+      [
+        "on",
+        8006
+      ],
+      [
+        "is",
+        6907
+      ]
+    ]
+  },
+  "training_history": {
+    "epochs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "m1_train_loss": [
+      4.198781587722453,
+      3.224502837404292,
+      2.9123327468303923,
+      2.7383904162873614,
+      2.6203386671999667,
+      2.5323501759387077,
+      2.4634959322340944,
+      2.4062815422707415
+    ],
+    "m1_val_loss": [
+      3.403192001581192,
+      3.020645356178284,
+      2.8706682562828063,
+      2.8074360311031343,
+      2.7735435128211976,
+      2.7654047548770904,
+      2.760294908285141,
+      2.751538348197937
+    ],
+    "m2_train_loss": [
+      4.24945392101369,
+      3.269985707262729,
+      2.939190659624465,
+      2.763692751336605,
+      2.643277197695793,
+      2.5593020560893605,
+      2.4910410576678337,
+      2.4362016130000987
+    ],
+    "m2_val_loss": [
+      3.4514621555805207,
+      3.0471099615097046,
+      2.906416779756546,
+      2.837136697769165,
+      2.8110421717166902,
+      2.7946920871734617,
+      2.788368487358093,
+      2.782578045129776
+    ],
+    "m1_params": 2417127,
+    "m2_params": 2220519
+  },
+  "test_results": [
+    {
+      "Model_Decoding": "Model 1 (ResNet50) - Greedy",
+      "BLEU-1": 59.571295433364405,
+      "BLEU-2": 40.86808472195492,
+      "BLEU-3": 26.96659197017129,
+      "BLEU-4": 17.654699225955813,
+      "Distinct_Words": 372,
+      "Avg_Len": 10.73
+    },
+    {
+      "Model_Decoding": "Model 1 (ResNet50) - Beam k=3",
+      "BLEU-1": 61.67448221961703,
+      "BLEU-2": 43.24041063517214,
+      "BLEU-3": 29.691412788078807,
+      "BLEU-4": 20.15230440479648,
+      "Distinct_Words": 339,
+      "Avg_Len": 10.236
+    },
+    {
+      "Model_Decoding": "Model 1 (ResNet50) - Beam k=5",
+      "BLEU-1": 62.07522436220631,
+      "BLEU-2": 43.53051708934527,
+      "BLEU-3": 29.937178943995953,
+      "BLEU-4": 20.113661097805018,
+      "Distinct_Words": 344,
+      "Avg_Len": 9.917
+    },
+    {
+      "Model_Decoding": "Model 2 (EffNetB0) - Greedy",
+      "BLEU-1": 55.28087972039894,
+      "BLEU-2": 37.5152394588062,
+      "BLEU-3": 24.44517302960813,
+      "BLEU-4": 15.71953232470501,
+      "Distinct_Words": 364,
+      "Avg_Len": 11.731
+    },
+    {
+      "Model_Decoding": "Model 2 (EffNetB0) - Beam k=3",
+      "BLEU-1": 59.17418649165983,
+      "BLEU-2": 41.07572331183104,
+      "BLEU-3": 28.117865755963383,
+      "BLEU-4": 19.137324078556105,
+      "Distinct_Words": 348,
+      "Avg_Len": 10.971
+    },
+    {
+      "Model_Decoding": "Model 2 (EffNetB0) - Beam k=5",
+      "BLEU-1": 60.152671755725194,
+      "BLEU-2": 42.3082279235446,
+      "BLEU-3": 29.335601627622793,
+      "BLEU-4": 20.071419717001728,
+      "Distinct_Words": 342,
+      "Avg_Len": 10.48
+    }
+  ],
+  "qualitative_examples": [
+    {
+      "quality": "GOOD",
+      "test_idx": 92,
+      "reference": "a black and white dog is running on the beach",
+      "m1_beam3": "a black and white dog is running on the beach",
+      "m2_beam3": "a black and white dog is running on the beach"
+    },
+    {
+      "quality": "GOOD",
+      "test_idx": 239,
+      "reference": "a man stands atop a mountain with arms extended",
+      "m1_beam3": "a man is standing on top of a rock formation",
+      "m2_beam3": "a man is standing on top of a mountain"
+    },
+    {
+      "quality": "GOOD",
+      "test_idx": 285,
+      "reference": "a dog on two legs with its mouth opened toward a blue ball in the air",
+      "m1_beam3": "a man and a dog are sitting on a bench",
+      "m2_beam3": "a dog jumps to catch a ball"
+    },
+    {
+      "quality": "POOR",
+      "test_idx": 216,
+      "reference": "children play with large hoops",
+      "m1_beam3": "a is a",
+      "m2_beam3": "a little girl in a red jacket is riding a"
+    },
+    {
+      "quality": "POOR",
+      "test_idx": 187,
+      "reference": "people are standing on an escalator moving up",
+      "m1_beam3": "a man and a woman sit on a bench in front of a building",
+      "m2_beam3": "a man and a woman are sitting on a bench in front of a building"
+    },
+    {
+      "quality": "POOR",
+      "test_idx": 917,
+      "reference": "a girl is climbing a rock while someone is filming her",
+      "m1_beam3": "a man in a red shirt is climbing a rock",
+      "m2_beam3": "two children are playing in a pile of hay"
+    }
+  ]
+}
